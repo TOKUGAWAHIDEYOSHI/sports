@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN" class="dark">
 <head>
@@ -999,22 +1000,23 @@
       if (!state.soundEnabled || remainingSec <= 0) return;
 
       if (remainingSec > 5) {
-        // Gentle metronome tick every second
-        playTone(440, 0, 0.045, 0.075, "sine");
+        // Clear, audible rhythmic tick for every second of the countdown
+        const tickFreq = stepType === "WORK" ? 620 : 500;
+        playTone(tickFreq, 0, 0.08, 0.22, "triangle");
         return;
       }
 
       // Last 5 seconds: distinct, louder, unmistakable sound
       if (stepType === "WORK") {
         // Preparing to STOP: crisp descending double-beep alert
-        playTone(1046.5, 0, 0.09, 0.28, "square");
-        playTone(783.99, 0.11, 0.12, 0.24, "triangle");
+        playTone(1046.5, 0, 0.09, 0.34, "square");
+        playTone(783.99, 0.11, 0.13, 0.28, "triangle");
       } else {
         // REST -> Preparing to START: rising tension pitch as countdown approaches 0
         const risingFreqs = { 5: 783.99, 4: 880.0, 3: 987.77, 2: 1046.5, 1: 1174.66 };
         const f = risingFreqs[remainingSec] || 987.77;
-        playTone(f, 0, 0.16, 0.30, "sawtooth");
-        playTone(f * 1.5, 0, 0.14, 0.14, "sine");
+        playTone(f, 0, 0.16, 0.34, "sawtooth");
+        playTone(f * 1.5, 0, 0.14, 0.16, "sine");
       }
     }
 
@@ -1745,7 +1747,8 @@
       updateSoundButton();
       renderTopSessionTimer();
       renderHub();
-      document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
+      document.addEventListener("touchstart", unlockAudio, { passive: true });
+      document.addEventListener("click", unlockAudio, { passive: true });
     });
   </script>
 </body>
