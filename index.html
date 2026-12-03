@@ -2,8 +2,21 @@
 <html lang="zh-CN" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>WORK MODE // 四日循环卡片流训练控制台</title>
+
+  <!-- Mobile Home Screen / PWA Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WORK MODE" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0c0e12" />
+
+  <!-- Inline SVG App Icon (Desktop & Modern Browsers) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230c0e12'/%3E%3Crect x='6' y='6' width='168' height='168' rx='35' fill='none' stroke='%2310b981' stroke-width='4' stroke-opacity='0.35'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='%231e293b' stroke-width='10'/%3E%3Cpath d='M90 36 A54 54 0 1 1 38 104' fill='none' stroke='%2310b981' stroke-width='10' stroke-linecap='round'/%3E%3Crect x='54' y='74' width='12' height='32' rx='4' fill='%2334d399'/%3E%3Crect x='114' y='74' width='12' height='32' rx='4' fill='%2334d399'/%3E%3Crect x='66' y='85' width='48' height='10' rx='3' fill='%23f8fafc'/%3E%3Ccircle cx='138' cy='42' r='8' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <!-- Dynamic PNG Apple Touch Icon (Populated via Canvas on load for iOS Safari) -->
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,11 +41,31 @@
     };
   </script>
   <style>
-    body {
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+    }
+    html, body {
       background-color: #0c0e12;
       color: #f1f5f9;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    body {
+      min-height: 100dvh;
+    }
+    .safe-header {
+      padding-top: max(0.5rem, var(--sat));
+      padding-left: max(1rem, var(--sal));
+      padding-right: max(1rem, var(--sar));
+    }
+    .safe-main {
+      padding-left: max(1rem, var(--sal));
+      padding-right: max(1rem, var(--sar));
+      padding-bottom: max(1rem, var(--sab));
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -65,94 +98,128 @@
       animation: cardSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes urgentPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.25); }
-      50% { box-shadow: 0 0 28px 2px rgba(245, 158, 11, 0.45); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.28); }
+      50% { box-shadow: 0 0 28px 3px rgba(244, 63, 94, 0.55); }
     }
     .urgent-glow {
-      animation: urgentPulse 1s ease-in-out infinite;
+      animation: urgentPulse 0.85s ease-in-out infinite;
+    }
+    @keyframes urgentStartPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.28); }
+      50% { box-shadow: 0 0 28px 3px rgba(16, 185, 129, 0.55); }
+    }
+    .urgent-start-glow {
+      animation: urgentStartPulse 0.85s ease-in-out infinite;
     }
 
-    /* Mobile Landscape Optimization for Active Card Flow Mode */
-    @media (orientation: landscape) and (max-height: 540px) {
-      #view-player .flow-header-bar {
-        padding: 0.45rem 0.75rem !important;
-        gap: 0.4rem !important;
+    /* ======================================================================= */
+    /* iPHONE & MOBILE LANDSCAPE OPTIMIZATION (viewport height <= 520px)       */
+    /* ======================================================================= */
+    @media (orientation: landscape) and (max-height: 520px) {
+      .safe-header {
+        padding-top: max(0.35rem, var(--sat));
       }
-      #view-player .flow-header-bar .space-y-3 > :not([hidden]) ~ :not([hidden]) {
-        margin-top: 0.35rem !important;
-      }
-      #view-player {
-        gap: 0.45rem !important;
+      .header-inner {
         padding-top: 0.35rem !important;
-        padding-bottom: 0.45rem !important;
+        padding-bottom: 0.35rem !important;
       }
-      #flow-main-card.landscape-split-card {
-        padding: 0.75rem 0.9rem !important;
-        border-radius: 1.15rem !important;
-        display: grid !important;
-        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) !important;
-        gap: 0.85rem !important;
+      .header-row {
+        flex-direction: row !important;
         align-items: center !important;
+        gap: 0.5rem !important;
       }
-      #flow-main-card.landscape-split-card .landscape-left-col {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0.45rem !important;
-        min-width: 0;
-      }
-      #flow-main-card.landscape-split-card .landscape-svg-box {
-        aspect-ratio: 240 / 128 !important;
-        max-height: 152px;
-      }
-      #flow-main-card.landscape-split-card .landscape-right-col {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        gap: 0.45rem !important;
-        min-width: 0;
-        height: 100%;
-      }
-      #flow-main-card.landscape-split-card .landscape-timer-box {
-        padding: 0.55rem 0.75rem !important;
-      }
-      #flow-main-card.landscape-split-card #card-countdown-text {
-        font-size: 2.5rem !important;
-        line-height: 1.05 !important;
-      }
-      #flow-main-card.landscape-split-card .landscape-title {
-        font-size: 1rem !important;
-        line-height: 1.25 !important;
-      }
-      #flow-main-card.landscape-split-card .landscape-cue,
-      #flow-main-card.landscape-split-card .landscape-subhint {
+      .header-title-sub {
         display: none !important;
       }
-      #view-player .flow-bottom-transport {
-        padding: 0.45rem 0.75rem !important;
+      .env-sub-label {
+        display: none !important;
       }
-      #view-player .flow-bottom-transport button {
-        padding-top: 0.55rem !important;
-        padding-bottom: 0.55rem !important;
-        font-size: 0.75rem !important;
+      .safe-main {
+        padding-top: 0.5rem !important;
+        padding-bottom: max(0.5rem, var(--sab)) !important;
+      }
+      #view-hub {
+        gap: 0.65rem !important;
+      }
+      #view-hub > * + * {
+        margin-top: 0.65rem !important;
+      }
+      .hub-banner {
+        padding: 0.75rem 1rem !important;
+      }
+      .hub-banner-desc {
+        display: none !important;
+      }
+      #day-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0.65rem !important;
+      }
+      .day-card-btn {
+        padding: 0.75rem !important;
+        gap: 0.5rem !important;
+      }
+      .day-card-preview {
+        width: 5rem !important;
+      }
+      #view-player {
+        gap: 0.4rem !important;
+      }
+      .player-top-bar {
+        padding: 0.4rem 0.75rem !important;
+      }
+      .player-top-bar-inner {
+        gap: 0.35rem !important;
+      }
+      #flow-main-card {
+        padding: 0.75rem 1rem !important;
+        border-radius: 1rem !important;
+      }
+      .landscape-card-grid {
+        display: grid !important;
+        grid-template-columns: 5fr 7fr !important;
+        gap: 0.85rem !important;
+        align-items: stretch !important;
+      }
+      .landscape-svg-wrap {
+        max-height: 150px !important;
+      }
+      .landscape-timer-num {
+        font-size: 2.5rem !important;
+        line-height: 1 !important;
+      }
+      .landscape-cue-box {
+        padding: 0.45rem 0.65rem !important;
+        font-size: 0.72rem !important;
+        line-height: 1.35 !important;
+      }
+      .landscape-hide-note {
+        display: none !important;
+      }
+      .player-transport-bar {
+        padding: 0.4rem 0.75rem !important;
+      }
+      .player-transport-btn {
+        padding-top: 0.45rem !important;
+        padding-bottom: 0.45rem !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-11/12 max-w-md"></div>
 
   <!-- Top Persistent Work Mode Bar -->
-  <header class="sticky top-0 z-40 bg-[#0c0e12]/95 backdrop-blur-md border-b border-workborder">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+  <header class="sticky top-0 z-40 bg-[#0c0e12]/95 backdrop-blur-md border-b border-workborder safe-header">
+    <div class="max-w-5xl mx-auto py-2.5 sm:py-3 header-inner">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 header-row">
         <!-- Brand & Live 1.5h Session Timer -->
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2">
             <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981]"></span>
             <h1 class="font-mono text-sm sm:text-base font-bold tracking-tight text-white">
-              WORK MODE <span class="text-slate-600 font-normal">//</span> <span class="font-sans font-semibold text-slate-200">四日循环卡片流</span>
+              WORK MODE <span class="text-slate-600 font-normal header-title-sub">//</span> <span class="font-sans font-semibold text-slate-200 header-title-sub">四日循环卡片流</span>
             </h1>
           </div>
 
@@ -160,7 +227,7 @@
           <div class="flex items-center gap-1.5 bg-workcard border border-workborder rounded-xl px-2.5 py-1">
             <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">总时长</span>
             <span id="top-session-time" class="font-mono text-xs sm:text-sm font-bold text-emerald-400 tabular-nums">00:00:00</span>
-            <span class="text-[11px] font-mono text-slate-500">/ 01:30:00</span>
+            <span class="text-[11px] font-mono text-slate-500 header-title-sub">/ 01:30:00</span>
             <button id="btn-top-session-toggle" type="button" onclick="toggleSessionTimer()" class="ml-1 px-2 py-0.5 rounded bg-workcard2 hover:bg-slate-700 text-[11px] font-mono text-slate-200 transition cursor-pointer" title="开始/暂停总训练计时">
               开始
             </button>
@@ -171,23 +238,23 @@
         </div>
 
         <!-- Environment Switcher + Sound + Offline Save -->
-        <div class="flex items-center justify-between md:justify-end gap-2">
+        <div class="flex items-center justify-between md:justify-end gap-1.5 sm:gap-2">
           <div class="flex items-center bg-workcard p-1 rounded-xl border border-workborder flex-1 md:flex-initial">
-            <button id="env-btn-A" type="button" onclick="setEnvironment('A')" class="flex-1 md:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <button id="env-btn-A" type="button" onclick="setEnvironment('A')" class="flex-1 md:flex-initial px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <span>A版：自己家 <span class="hidden sm:inline font-mono text-[11px] opacity-80">(双24kg+垫+矮台)</span></span>
+              <span>A版：自己家 <span class="hidden sm:inline font-mono text-[11px] opacity-80 env-sub-label">(双24kg+垫+矮台)</span></span>
             </button>
-            <button id="env-btn-B" type="button" onclick="setEnvironment('B')" class="flex-1 md:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <button id="env-btn-B" type="button" onclick="setEnvironment('B')" class="flex-1 md:flex-initial px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
               <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              <span>B版：女朋友家 <span class="hidden sm:inline font-mono text-[11px] opacity-80">(双3kg+自重)</span></span>
+              <span>B版：女朋友家 <span class="hidden sm:inline font-mono text-[11px] opacity-80 env-sub-label">(双3kg+自重)</span></span>
             </button>
           </div>
 
-          <button id="btn-sound" type="button" onclick="toggleSound()" class="p-2 rounded-xl bg-workcard hover:bg-workcard2 border border-workborder text-xs font-mono text-slate-200 transition cursor-pointer shrink-0" title="切换Web Audio提示音">
+          <button id="btn-sound" type="button" onclick="toggleSound()" class="p-1.5 sm:p-2 rounded-xl bg-workcard hover:bg-workcard2 border border-workborder text-xs font-mono text-slate-200 transition cursor-pointer shrink-0" title="切换Web Audio提示音">
             🔊
           </button>
-          <button type="button" onclick="openOfflineHelp()" class="px-2.5 py-2 rounded-xl bg-workcard hover:bg-workcard2 border border-workborder text-xs font-medium text-slate-300 transition cursor-pointer shrink-0" title="离线保存说明">
-            离线
+          <button type="button" onclick="openOfflineHelp()" class="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-workcard hover:bg-workcard2 border border-workborder text-xs font-medium text-slate-300 transition cursor-pointer shrink-0" title="离线保存与添加到桌面">
+            桌面
           </button>
         </div>
       </div>
@@ -195,14 +262,14 @@
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col">
+  <main class="flex-1 max-w-5xl w-full mx-auto py-5 sm:py-6 flex flex-col safe-main">
 
     <!-- ===================================================================== -->
     <!-- VIEW 1: 4-DAY CYCLE SELECTION HUB (LANDING)                           -->
     <!-- ===================================================================== -->
-    <section id="view-hub" class="space-y-6">
+    <section id="view-hub" class="space-y-5 sm:space-y-6">
       <!-- Status & Goal Summary Banner -->
-      <div class="bg-workcard border border-workborder rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="hub-banner bg-workcard border border-workborder rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
             <span id="hub-env-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
@@ -210,14 +277,14 @@
             </span>
             <span class="text-xs font-mono text-slate-400">65.9kg → 62.0kg 减脂周期</span>
           </div>
-          <h2 class="text-lg sm:text-xl font-bold text-white pt-1">选择今日训练模块，进入全自动卡片流</h2>
-          <p id="hub-env-desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <h2 class="text-base sm:text-xl font-bold text-white pt-0.5">选择今日训练模块，进入全自动卡片流</h2>
+          <p id="hub-env-desc" class="hub-banner-desc text-xs sm:text-sm text-slate-400 leading-relaxed">
             已为您移除所有需要卧推凳的动作，全部基于瑜伽垫与保加利亚蹲矮台编排。点击下方卡片后，系统将按“热身 → 动作计时 → 组间休息倒计时 → 自动切换下组”顺序自动推进。
           </p>
         </div>
-        <div class="shrink-0 bg-workbg border border-workborder rounded-xl px-4 py-3 text-left sm:text-right">
+        <div class="shrink-0 bg-workbg border border-workborder rounded-xl px-4 py-2.5 text-left sm:text-right">
           <div class="text-[11px] font-mono text-slate-400">单次总时长红线</div>
-          <div class="font-mono text-xl font-bold text-amber-400 tabular-nums mt-0.5">≤ 90 MIN</div>
+          <div class="font-mono text-lg sm:text-xl font-bold text-amber-400 tabular-nums mt-0.5">≤ 90 MIN</div>
           <div class="text-[11px] text-slate-500 mt-0.5">75分钟自动提醒收尾</div>
         </div>
       </div>
@@ -247,9 +314,9 @@
     <!-- ===================================================================== -->
     <!-- VIEW 2: SEQUENTIAL CARD FLOW DECK PLAYER (ACTIVE WORKOUT)             -->
     <!-- ===================================================================== -->
-    <section id="view-player" class="hidden flex-1 flex flex-col justify-between gap-4">
+    <section id="view-player" class="hidden flex-1 flex flex-col justify-between gap-3 sm:gap-4">
       <!-- Top Flow Navigation & Overall Step Progress -->
-      <div class="flow-header-bar bg-workcard border border-workborder rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <div class="player-top-bar bg-workcard border border-workborder rounded-2xl p-3 sm:p-4 space-y-2.5 player-top-bar-inner">
         <div class="flex items-center justify-between gap-2">
           <button type="button" onclick="exitFlowToHub()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-workbg hover:bg-workcard2 border border-workborder text-slate-300 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
             <span>←</span>
@@ -268,7 +335,7 @@
         </div>
 
         <!-- Step Progress Bar -->
-        <div class="w-full h-2 bg-workbg rounded-full overflow-hidden border border-workborder/70">
+        <div class="w-full h-1.5 sm:h-2 bg-workbg rounded-full overflow-hidden border border-workborder/70">
           <div id="flow-overall-bar" class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: 4%"></div>
         </div>
       </div>
@@ -277,19 +344,19 @@
       <div id="active-card-stage" class="flex-1 flex flex-col justify-center"></div>
 
       <!-- Bottom Deck Transport Controls -->
-      <div class="flow-bottom-transport bg-workcard border border-workborder rounded-2xl p-3 sm:p-4">
+      <div class="player-transport-bar bg-workcard border border-workborder rounded-2xl p-3 sm:p-4">
         <div class="grid grid-cols-3 gap-2.5">
-          <button id="btn-prev-card" type="button" onclick="prevCard()" class="py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-workbg hover:bg-workcard2 disabled:opacity-40 disabled:pointer-events-none border border-workborder text-slate-300 transition flex items-center justify-center gap-1.5 cursor-pointer">
+          <button id="btn-prev-card" type="button" onclick="prevCard()" class="player-transport-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-workbg hover:bg-workcard2 disabled:opacity-40 disabled:pointer-events-none border border-workborder text-slate-300 transition flex items-center justify-center gap-1.5 cursor-pointer">
             <span>⏮</span>
             <span>上一张</span>
           </button>
 
-          <button id="btn-pause-resume" type="button" onclick="toggleCardTimer()" class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-workcard2 hover:bg-slate-700 border border-slate-600 text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
+          <button id="btn-pause-resume" type="button" onclick="toggleCardTimer()" class="player-transport-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-workcard2 hover:bg-slate-700 border border-slate-600 text-white transition flex items-center justify-center gap-1.5 cursor-pointer">
             <span>⏸</span>
             <span>暂停计时</span>
           </button>
 
-          <button id="btn-next-card" type="button" onclick="advanceCard(true)" class="py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
+          <button id="btn-next-card" type="button" onclick="advanceCard(true)" class="player-transport-btn py-3 px-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
             <span id="next-btn-label">完成本组</span>
             <span>⏭</span>
           </button>
@@ -315,11 +382,11 @@
     </div>
   </div>
 
-  <!-- Info / Offline Help Modal -->
+  <!-- Info / Offline & Add-to-Home-Screen Help Modal -->
   <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-workcard border border-workborder rounded-2xl max-w-md w-full p-5 shadow-2xl">
-      <h3 id="info-modal-title" class="text-base font-bold text-white">离线保存使用说明</h3>
-      <div id="info-modal-body" class="mt-3 text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed"></div>
+      <h3 id="info-modal-title" class="text-base font-bold text-white">添加到手机主屏幕 & 离线保存</h3>
+      <div id="info-modal-body" class="mt-3 text-xs sm:text-sm text-slate-300 space-y-2.5 leading-relaxed"></div>
       <div class="mt-5 flex justify-end">
         <button type="button" onclick="closeInfoModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
           我知道了
@@ -330,11 +397,542 @@
 
   <script>
     // =========================================================================
-    // 4. WEB AUDIO API BEEP SYNTHESIZER (100% OFFLINE + 5s COUNTDOWN TICKS)
+    // 0. GENERATE HIGH-RES APPLE TOUCH ICON (180x180 PNG) FOR iOS HOME SCREEN
+    // =========================================================================
+    function generateAppleTouchIcon() {
+      try {
+        const size = 180;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        // Background
+        ctx.fillStyle = "#0c0e12";
+        ctx.fillRect(0, 0, size, size);
+
+        // Subtle inner border glow
+        ctx.strokeStyle = "rgba(16, 185, 129, 0.35)";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(8, 8, size - 16, size - 16, 32);
+        ctx.stroke();
+
+        // Background track ring
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(90, 90, 54, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Emerald progress arc
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 10;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(90, 90, 54, -Math.PI / 2, Math.PI * 0.92);
+        ctx.stroke();
+
+        // Dumbbell plates
+        ctx.fillStyle = "#34d399";
+        ctx.beginPath();
+        ctx.roundRect(52, 74, 13, 32, 4);
+        ctx.roundRect(115, 74, 13, 32, 4);
+        ctx.fill();
+
+        // Dumbbell bar
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.roundRect(65, 85, 50, 10, 3);
+        ctx.fill();
+
+        // Amber alert dot
+        ctx.fillStyle = "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(138, 42, 8, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pngUrl = canvas.toDataURL("image/png");
+        const link = document.getElementById("apple-touch-icon-link");
+        if (link) link.href = pngUrl;
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 1. INLINE VECTOR POSTURE DIAGRAMS (FLOOR MAT + LOW STEP + PAIR OF DUMBBELLS)
+    // =========================================================================
+    function getPoseSVG(poseKey, envType = "A") {
+      const accent = envType === "A" ? "#10b981" : "#f59e0b";
+      const glow = envType === "A" ? "rgba(16,185,129,0.22)" : "rgba(245,158,11,0.22)";
+      const plate = envType === "A" ? "#34d399" : "#fbbf24";
+      const dbLabel = envType === "A" ? "24kg×2" : "3kg×2";
+
+      const uid = `${poseKey}_${envType}_${Math.floor(Math.random() * 10000)}`;
+      const base = `
+        <defs>
+          <marker id="arr_${uid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="${accent}" />
+          </marker>
+          <pattern id="grd_${uid}" width="18" height="18" patternUnits="userSpaceOnUse">
+            <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#1b202c" stroke-width="0.7" />
+          </pattern>
+        </defs>
+        <rect width="240" height="145" rx="12" fill="#10131a" />
+        <rect width="240" height="145" rx="12" fill="url(#grd_${uid})" />
+      `;
+
+      const poses = {
+        warmup_upper: `
+          <rect x="28" y="124" width="184" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="120" cy="34" r="8.5" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+          <line x1="120" y1="43" x2="120" y2="84" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="120" y1="84" x2="106" y2="124" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="120" y1="84" x2="134" y2="124" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M 120 52 L 88 34 L 76 20" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 120 52 L 152 34 L 164 20" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="106" cy="52" r="7.5" fill="${glow}" stroke="${accent}" stroke-width="1.3"/>
+          <circle cx="134" cy="52" r="7.5" fill="${glow}" stroke="${accent}" stroke-width="1.3"/>
+          <path d="M 68 38 A 26 26 0 0 1 86 16" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <path d="M 172 38 A 26 26 0 0 0 154 16" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">WARM-UP // 肩袖与胸椎激活</text>
+        `,
+        floor_db_press: `
+          <rect x="24" y="118" width="192" height="6" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+          <circle cx="174" cy="109" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="165" y1="113" x2="104" y2="113" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="104,113 78,86 58,118" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="144" cy="109" rx="15" ry="6.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="144" y1="110" x2="144" y2="66" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <rect x="130" y="60" width="28" height="9" rx="2.5" fill="${plate}" stroke="#0c0e12" stroke-width="1"/>
+          <rect x="133" y="55" width="22" height="4.5" rx="1.5" fill="${accent}" opacity="0.7"/>
+          <line x1="116" y1="96" x2="116" y2="58" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">FLOOR PRESS // 瑜伽垫卧推 ${dbLabel}</text>
+        `,
+        step_decline_pushup: `
+          <line x1="18" y1="122" x2="222" y2="122" stroke="#334155" stroke-width="2"/>
+          <rect x="24" y="88" width="44" height="34" rx="4" fill="#1e293b" stroke="${accent}" stroke-width="1.4"/>
+          <text x="34" y="108" fill="#94a3b8" font-size="8" font-family="monospace">矮台</text>
+          <circle cx="184" cy="86" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="175" y1="88" x2="62" y2="88" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <ellipse cx="158" cy="91" rx="14" ry="6.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="164,90 162,107 166,122" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="202" y1="76" x2="202" y2="112" stroke="${accent}" stroke-width="2" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">UPPER CHEST // 踩矮台垫高俯卧撑</text>
+        `,
+        floor_db_fly: `
+          <rect x="24" y="118" width="192" height="6" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+          <circle cx="174" cy="109" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="165" y1="113" x2="104" y2="113" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="104,113 78,86 58,118" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="144" cy="109" rx="15" ry="6.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <path d="M 144 110 Q 128 88 112 76" fill="none" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="102" y="70" width="20" height="8" rx="2" fill="${plate}"/>
+          <path d="M 108 64 A 38 38 0 0 1 144 54" fill="none" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">FLOOR FLY // 地面哑铃飞鸟</text>
+        `,
+        pushup: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="182" cy="76" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="173" y1="80" x2="52" y2="116" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <ellipse cx="154" cy="88" rx="14" ry="6.5" transform="rotate(-17 154 88)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="162,84 160,103 164,120" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="202" y1="70" x2="202" y2="106" stroke="${accent}" stroke-width="2" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">PUSH-UP // 瑜伽垫标准俯卧撑</text>
+        `,
+        diamond_pushup: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="180" cy="74" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="171" y1="78" x2="50" y2="116" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <ellipse cx="158" cy="96" rx="6.5" ry="12" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="160,82 154,101 160,120" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="160,114 166,120 160,126 154,120" fill="${accent}"/>
+          <line x1="200" y1="68" x2="200" y2="104" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">TRICEPS // 钻石窄距俯卧撑</text>
+        `,
+        db_curl: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="116" cy="30" r="8.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="116" y1="39" x2="116" y2="82" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="116" y1="82" x2="106" y2="126" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="116" y1="82" x2="126" y2="126" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="122" cy="58" rx="6.5" ry="11" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="116,45 118,72 142,52" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="135" y="44" width="20" height="8.5" rx="2" transform="rotate(-25 145 48)" fill="${plate}"/>
+          <path d="M 142 80 A 26 26 0 0 0 148 54" fill="none" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">BICEP CURL // 双哑铃弯举</text>
+        `,
+        tricep_ext: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="162" cy="54" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="154" y1="60" x2="102" y2="80" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="102,80 94,104 90,126" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <polyline points="102,80 116,104 120,126" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="128" cy="63" rx="12" ry="5.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="146,63 122,65 92,63" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <rect x="78" y="58" width="18" height="8.5" rx="2" fill="${plate}"/>
+          <path d="M 116 86 A 24 24 0 0 1 92 70" fill="none" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">TRICEPS // 俯身臂屈伸</text>
+        `,
+        one_arm_row: `
+          <line x1="20" y1="126" x2="220" y2="126" stroke="#334155" stroke-width="2"/>
+          <rect x="148" y="92" width="46" height="34" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="172" cy="54" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="164" y1="60" x2="98" y2="70" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="162" y1="61" x2="162" y2="92" stroke="#94a3b8" stroke-width="2.6"/>
+          <polyline points="98,70 82,98 78,126" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <polyline points="98,70 112,98 116,126" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="128" cy="66" rx="18" ry="6.5" transform="rotate(-9 128 66)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="146,62 124,49 122,84" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <rect x="110" y="83" width="24" height="9.5" rx="2" fill="${plate}"/>
+          <line x1="96" y1="94" x2="96" y2="58" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">1-ARM ROW // 扶矮台单臂划船</text>
+        `,
+        bent_over_row: `
+          <line x1="20" y1="126" x2="220" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="164" cy="50" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="155" y1="56" x2="100" y2="80" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <polyline points="100,80 92,104 88,126" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <polyline points="100,80 114,104 118,126" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="126" cy="66" rx="18" ry="7.5" transform="rotate(-24 126 66)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="144,61 122,54 124,86" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <rect x="112" y="85" width="24" height="9.5" rx="2" fill="${plate}"/>
+          <line x1="146" y1="94" x2="134" y2="60" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">BENT ROW // 俯身双臂划船 ${dbLabel}</text>
+        `,
+        superman: `
+          <rect x="22" y="118" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="172" cy="92" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <path d="M 164 96 Q 120 114 72 100" fill="none" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="164" y1="96" x2="200" y2="80" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="72" y1="100" x2="36" y2="84" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="118" cy="105" rx="20" ry="6.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="200" y1="104" x2="200" y2="86" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <line x1="36" y1="106" x2="36" y2="90" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">SUPERMAN // 俯卧超人式夹背</text>
+        `,
+        kneeling_press: `
+          <rect x="34" y="118" width="172" height="6" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+          <polyline points="86,118 118,118 118,88" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="118" y1="88" x2="118" y2="52" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="118" cy="43" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <circle cx="101" cy="56" r="7" fill="${glow}" stroke="${accent}" stroke-width="1.4"/>
+          <circle cx="135" cy="56" r="7" fill="${glow}" stroke="${accent}" stroke-width="1.4"/>
+          <polyline points="103,56 92,38 96,22" fill="none" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <polyline points="133,56 144,38 140,22" fill="none" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="85" y="17" width="22" height="7.5" rx="2" fill="${plate}"/>
+          <rect x="129" y="17" width="22" height="7.5" rx="2" fill="${plate}"/>
+          <line x1="70" y1="50" x2="70" y2="20" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">KNEELING OHP // 高跪姿推举</text>
+        `,
+        pike_pushup: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <polyline points="52,120 106,44 160,88" fill="none" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="162" cy="100" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <circle cx="158" cy="88" r="8.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="158,88 172,103 170,120" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="192" y1="78" x2="192" y2="112" stroke="${accent}" stroke-width="2" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">PIKE PRESS // 倒V派克推举</text>
+        `,
+        lateral_raise: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="120" cy="32" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="120" y1="41" x2="120" y2="82" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="120" y1="82" x2="108" y2="126" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="120" y1="82" x2="132" y2="126" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="102" cy="49" r="7.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <circle cx="138" cy="49" r="7.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="104" y1="49" x2="60" y2="47" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="136" y1="49" x2="180" y2="47" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="46" y="43" width="16" height="7.5" rx="2" fill="${plate}"/>
+          <rect x="178" y="43" width="16" height="7.5" rx="2" fill="${plate}"/>
+          <path d="M 64 78 A 36 36 0 0 1 56 52" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <path d="M 176 78 A 36 36 0 0 0 184 52" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">LATERAL RAISE // 三角肌中束侧平举</text>
+        `,
+        rear_delt_fly: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="164" cy="52" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="155" y1="58" x2="100" y2="80" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="100,80 92,104 88,126" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <polyline points="100,80 114,104 118,126" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="142" cy="59" r="7.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="142" y1="60" x2="126" y2="34" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="116" y="28" width="18" height="7.5" rx="2" fill="${plate}"/>
+          <path d="M 142 90 A 30 30 0 0 1 128 42" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">REAR DELT // 俯身反向飞鸟</text>
+        `,
+        warmup_lower: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="182" cy="110" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <polyline points="174,115 154,117 104,84 80,120" fill="none" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="114" cy="91" rx="15" ry="7" transform="rotate(32 114 91)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="104" y1="112" x2="104" y2="89" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">WARM-UP // 髋臀唤醒激活</text>
+        `,
+        double_db_squat: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="136" cy="44" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="132" y1="53" x2="102" y2="86" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <ellipse cx="122" cy="90" rx="18" ry="7.5" transform="rotate(8 122 90)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="102,86 146,93 128,126" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="128" y1="58" x2="124" y2="95" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="110" y="93" width="28" height="10.5" rx="2.5" fill="${plate}" stroke="#0c0e12" stroke-width="1"/>
+          <line x1="184" y1="48" x2="184" y2="92" stroke="${accent}" stroke-width="2" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">DB SQUAT // 双哑铃深蹲 48kg</text>
+        `,
+        bw_squat: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="136" cy="46" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="132" y1="55" x2="100" y2="88" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="130" y1="60" x2="168" y2="60" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="122" cy="91" rx="18" ry="7.5" transform="rotate(6 122 91)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="100,88 146,94 128,126" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="186" y1="58" x2="186" y2="96" stroke="${accent}" stroke-width="2" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">1.5 SQUAT // 1.5次自重深蹲</text>
+        `,
+        db_rdl: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="170" cy="56" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="161" y1="60" x2="96" y2="68" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <ellipse cx="102" cy="95" rx="7" ry="18" transform="rotate(-10 102 95)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <polyline points="96,68 103,97 108,126" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="144" y1="62" x2="138" y2="98" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="124" y="96" width="28" height="10.5" rx="2.5" fill="${plate}" stroke="#0c0e12" stroke-width="1"/>
+          <line x1="68" y1="68" x2="90" y2="68" stroke="${accent}" stroke-width="2" marker-start="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">DB RDL // 双哑铃罗马尼亚硬拉</text>
+        `,
+        bulgarian_squat: `
+          <line x1="20" y1="126" x2="220" y2="126" stroke="#334155" stroke-width="2"/>
+          <rect x="28" y="92" width="44" height="34" rx="4" fill="#1e293b" stroke="${accent}" stroke-width="1.4"/>
+          <text x="38" y="112" fill="#94a3b8" font-size="8" font-family="monospace">矮台</text>
+          <circle cx="132" cy="38" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="132" y1="47" x2="126" y2="84" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="126,84 166,88 168,126" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+          <polyline points="126,84 92,102 64,92" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="148" cy="87" rx="16" ry="6.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <rect x="114" y="80" width="24" height="9.5" rx="2" fill="${plate}"/>
+          <line x1="192" y1="56" x2="192" y2="96" stroke="${accent}" stroke-width="2" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">BULGARIAN // 矮台保加利亚分腿蹲</text>
+        `,
+        single_glute_bridge: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="182" cy="110" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <polyline points="174,115 154,117 104,84 82,120" fill="none" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="104" y1="84" x2="56" y2="52" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="114" cy="91" rx="15" ry="7" transform="rotate(32 114 91)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="104" y1="112" x2="104" y2="89" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">1-LEG BRIDGE // 单腿臀桥</text>
+        `,
+        lunge: `
+          <line x1="20" y1="126" x2="220" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="128" cy="38" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="128" y1="47" x2="122" y2="84" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="122,84 162,88 164,126" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <polyline points="122,84 90,108 66,114" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="144" cy="87" rx="15" ry="6.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="188" y1="58" x2="188" y2="96" stroke="${accent}" stroke-width="2" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">LUNGE // 慢速反向箭步蹲+提膝</text>
+        `,
+        core_crunch: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="174" cy="82" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <path d="M 166 88 Q 134 116 104 112" fill="none" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="104,112 82,78 54,78" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="132" cy="103" rx="16" ry="6.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <path d="M 180 104 A 22 22 0 0 0 176 88" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">ABS // 瑜伽垫卷腹与举腿</text>
+        `,
+        plank_core: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="182" cy="86" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="173" y1="90" x2="52" y2="115" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="164,92 162,118 176,118" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="122" cy="100" rx="20" ry="6.5" transform="rotate(-12 122 100)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="100" y1="82" x2="144" y2="82" stroke="${accent}" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">CORE BRACE // 平板支撑 / 死虫式</text>
+        `,
+        cardio: `
+          <line x1="20" y1="126" x2="220" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="136" cy="30" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="133" y1="39" x2="118" y2="80" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="130,48 150,60 162,46" fill="none" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+          <polyline points="128,48 104,62 94,50" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/>
+          <polyline points="118,80 148,96 140,124" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <polyline points="118,80 88,98 66,92" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+          <polyline points="24,48 38,48 44,34 51,60 57,44 64,48 78,48" fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">LISS CARDIO // 60%~70% 燃脂心率</text>
+        `,
+        stretch: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="134" cy="64" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <path d="M 126 70 Q 106 94 86 118" fill="none" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="86" y1="118" x2="174" y2="118" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="120" y1="78" x2="170" y2="112" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="130" cy="118" rx="26" ry="5" fill="${glow}" stroke="${accent}" stroke-width="1.3"/>
+          <path d="M 146 54 A 28 28 0 0 1 172 96" fill="none" stroke="${accent}" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">COOL-DOWN // 静态拉伸恢复</text>
+        `
+      };
+
+      return `<svg viewBox="0 0 240 145" class="w-full h-full block select-none">${base}${poses[poseKey] || poses.warmup_upper}</svg>`;
+    }
+
+    // =========================================================================
+    // 2. WORKOUT PLANS (A版: 仅瑜伽垫 + 矮台 + 一对24kg | B版: 仅瑜伽垫 + 一对3kg)
+    // =========================================================================
+    const WORKOUT_PLANS = {
+      A: {
+        name: "A版：自己家 (双24kg哑铃+垫+矮台)",
+        shortTag: "A版 · 自己家",
+        desc: "严格适配您的真实条件：一对最高 24kg 哑铃 + 瑜伽垫 + 保加利亚深蹲矮台（无任何卧推凳）。上胸采用踩矮台垫高俯卧撑替代，肩部采用高跪姿推举锁定核心。",
+        days: {
+          1: {
+            title: "Day 1 · 胸 + 手臂",
+            subtitle: "地面重负荷卧推 + 踩矮台垫高上胸 + 手臂泵感",
+            estMinutes: 55,
+            exercises: [
+              { id: "A1_w1", phase: "热身激活", pose: "warmup_upper", name: "肩胛环绕 + 瑜伽垫俯卧撑热身", muscle: "肩袖 / 胸肩预热", sets: 2, reps: "15 次俯卧撑 + 肩袖绕环", workSec: 45, restSec: 30, cue: "在瑜伽垫上充分激活肩胛与胸肌，不力竭" },
+              { id: "A1_c1", phase: "胸部主项", pose: "floor_db_press", name: "地面哑铃平板卧推（瑜伽垫上执行，一对）", muscle: "整体胸大肌 / 三头", sets: 4, reps: "8~12 次（可用单边 20~24kg）", workSec: 50, restSec: 90, cue: "仰卧瑜伽垫屈膝踩实，下落至大臂轻触地面即爆发推起（避免手肘重砸地板），最后两组接近力竭前 1 次" },
+              { id: "A1_c2", phase: "上胸强化", pose: "step_decline_pushup", name: "脚垫高俯卧撑（双脚踩在保加利亚蹲矮台上）", muscle: "上胸肌束（完美替代上斜卧推）", sets: 3, reps: "10~15 次（下落 3 秒慢离心）", workSec: 45, restSec: 75, cue: "无需斜凳！利用保加利亚深蹲台垫高双脚形成约 25°~35° 倾角，重点轰击上胸锁骨部" },
+              { id: "A1_c3", phase: "胸肌孤立", pose: "floor_db_fly", name: "地面哑铃飞鸟（瑜伽垫上执行）", muscle: "胸肌内侧 / 胸大肌拉伸", sets: 3, reps: "12~15 次", workSec: 45, restSec: 60, cue: "微屈肘打开双臂，大臂后侧轻触瑜伽垫即夹胸合拢，顶峰挤压 1 秒" },
+              { id: "A1_a1", phase: "手臂二头", pose: "db_curl", name: "站姿哑铃交替弯举 / 锤式弯举（一对）", muscle: "肱二头肌 / 肱肌", sets: 3, reps: "10~12 次 / 侧", workSec: 45, restSec: 60, cue: "大臂贴紧躯干不晃腰，缓慢下放控制离心" },
+              { id: "A1_a2", phase: "手臂三头", pose: "diamond_pushup", name: "俯身哑铃臂屈伸 或 瑜伽垫钻石俯卧撑", muscle: "肱三头肌", sets: 3, reps: "12~15 次", workSec: 45, restSec: 60, cue: "三头肌充分伸展与顶峰收缩，组间严格卡表" },
+              { id: "A1_s1", phase: "拉伸收尾", pose: "stretch", name: "胸大肌靠墙拉伸 + 手臂静态拉伸", muscle: "柔韧恢复", sets: 1, reps: "每侧 40 秒 × 2 轮", workSec: 180, restSec: 0, cue: "平稳呼吸降低心率，放松胸肩前侧" }
+            ]
+          },
+          2: {
+            title: "Day 2 · 背 + 肩",
+            subtitle: "扶矮台单臂 24kg 划船 + 高跪姿哑铃推举（无凳版）",
+            estMinutes: 55,
+            exercises: [
+              { id: "A2_w1", phase: "热身激活", pose: "warmup_upper", name: "瑜伽垫猫式伸展 + 俯身 YTW 肩袖激活", muscle: "胸椎 / 肩袖肌群", sets: 2, reps: "每项 12 次", workSec: 45, restSec: 30, cue: "唤醒下斜方肌与菱形肌，避免斜方肌上束代偿" },
+              { id: "A2_b1", phase: "背部厚度", pose: "one_arm_row", name: "扶矮台单臂哑铃划船（单只最高 24kg）", muscle: "背阔肌 / 大圆肌", sets: 4, reps: "10~12 次 / 侧", workSec: 55, restSec: 75, cue: "一手撑在保加利亚蹲矮台（或前腿膝盖）保持背部平直，肘部向髋部方向拉起，顶峰停顿 1 秒" },
+              { id: "A2_b2", phase: "中背强化", pose: "bent_over_row", name: "俯身双臂哑铃划船（双手各持 1 只）", muscle: "中背部 / 斜方肌中下束", sets: 3, reps: "10~12 次", workSec: 45, restSec: 75, cue: "屈髋俯身约 45°，核心绷紧不圆腰，双肘向后上方拉紧" },
+              { id: "A2_b3", phase: "后链细节", pose: "superman", name: "瑜伽垫俯卧超人式夹背", muscle: "竖脊肌 / 菱形肌", sets: 3, reps: "15 次（顶峰停顿 1 秒）", workSec: 40, restSec: 45, cue: "俯卧于瑜伽垫上，双手双脚同时抬起并向后夹紧肩胛骨" },
+              { id: "A2_sh1", phase: "肩部推举", pose: "kneeling_press", name: "瑜伽垫高跪姿双哑铃推举（无靠背版）", muscle: "三角肌前束 / 中束 / 核心稳定", sets: 4, reps: "8~12 次", workSec: 45, restSec: 75, cue: "双膝跪于瑜伽垫上，臀腹收紧防止腰椎超伸（比站姿更难借力，完美替代坐姿推举）" },
+              { id: "A2_sh2", phase: "肩部宽度", pose: "lateral_raise", name: "站姿双哑铃侧平举 + 俯身反向飞鸟组合", muscle: "三角肌中束 / 后束", sets: 4, reps: "侧平举 12~15 次 + 后束 12 次", workSec: 55, restSec: 60, cue: "手肘微屈引领向上，控制下落速度，拒绝甩腰" },
+              { id: "A2_s1", phase: "拉伸收尾", pose: "stretch", name: "门框背阔肌拉伸 + 三角肌交叉拉伸", muscle: "背肩放松", sets: 1, reps: "每侧 40 秒 × 2 轮", workSec: 180, restSec: 0, cue: "拉长背阔肌与三角肌" }
+            ]
+          },
+          3: {
+            title: "Day 3 · 下肢 + 腹部",
+            subtitle: "双哑铃 48kg 深蹲硬拉 + 矮台保加利亚蹲 + 垫上核心",
+            estMinutes: 60,
+            exercises: [
+              { id: "A3_w1", phase: "热身激活", pose: "warmup_lower", name: "髋关节绕环 + 瑜伽垫臀桥 + 高抬腿热身", muscle: "髋膝踝与臀腿唤醒", sets: 2, reps: "臀桥 15 次 + 高抬腿 30 秒", workSec: 45, restSec: 30, cue: "充分激活臀大肌与股四头肌，预防膝关节代偿" },
+              { id: "A3_l1", phase: "下肢主项", pose: "double_db_squat", name: "双哑铃深蹲（双手各持 1 只，总重最高 48kg）", muscle: "股四头肌 / 臀大肌 / 核心", sets: 4, reps: "12~15 次", workSec: 55, restSec: 90, cue: "双手自然垂于体侧握紧一对 24kg 哑铃，下蹲至大腿平行地面，脊柱保持中立" },
+              { id: "A3_l2", phase: "后链主项", pose: "db_rdl", name: "双哑铃罗马尼亚硬拉（RDL，总重最高 48kg）", muscle: "腘绳肌 / 臀大肌", sets: 4, reps: "10~12 次", workSec: 50, restSec: 75, cue: "屈髋向后推臀，一对哑铃贴紧腿前下放至小腿中段，感受大腿后侧强烈拉伸" },
+              { id: "A3_l3", phase: "单侧燃脂王", pose: "bulgarian_squat", name: "双哑铃保加利亚分腿蹲（后脚搭在矮台上）", muscle: "单侧臀腿 / 平衡 / 高心肺消耗", sets: 3, reps: "10~12 次 / 侧", workSec: 65, restSec: 75, cue: "后脚背搭在专用矮台上，躯干微前倾重心落在前脚跟，榨干单侧臀腿" },
+              { id: "A3_c1", phase: "腹部雕刻", pose: "core_crunch", name: "瑜伽垫负重卷腹 / 仰卧举腿", muscle: "腹直肌上下部", sets: 3, reps: "15 次", workSec: 45, restSec: 45, cue: "下背部始终紧贴瑜伽垫，呼气发力卷起" },
+              { id: "A3_c2", phase: "深层核心", pose: "plank_core", name: "瑜伽垫平板支撑 / 死虫式", muscle: "腹横肌深层稳定", sets: 3, reps: "50 秒静态保持", workSec: 50, restSec: 45, cue: "骨盆微后倾收紧腹部，均匀呼吸不憋气" },
+              { id: "A3_s1", phase: "拉伸收尾", pose: "stretch", name: "股四头肌 + 臀肌 + 髂腰肌静态拉伸", muscle: "下肢柔韧恢复", sets: 1, reps: "每侧 40 秒 × 2 轮", workSec: 180, restSec: 0, cue: "缓解下肢紧张，促进血液回流" }
+            ]
+          },
+          4: {
+            title: "Day 4 · 有氧休息",
+            subtitle: "35~45分钟中低强度燃脂有氧 + 全身筋膜恢复",
+            estMinutes: 45,
+            exercises: [
+              { id: "A4_c1", phase: "稳态燃脂有氧", pose: "cardio", name: "中低强度稳态有氧（快走 / 慢跑 / 室内跳绳间歇）", muscle: "脂肪氧化供能 / 心肺恢复", sets: 1, reps: "35 分钟连续计时（60%~70% 最大心率）", workSec: 2100, restSec: 60, cue: "保持微喘但能顺畅说话的节奏，既扩大热量缺口又不影响下一轮力量恢复" },
+              { id: "A4_s1", phase: "全身拉伸", pose: "stretch", name: "瑜伽垫全身静态拉伸与腹式呼吸放松", muscle: "副交感神经激活", sets: 1, reps: "8 分钟自由拉伸", workSec: 480, restSec: 0, cue: "记录晨起空腹体重，保证充足睡眠与蛋白质摄入" }
+            ]
+          }
+        }
+      },
+      B: {
+        name: "B版：女朋友家 (双3kg哑铃+自重)",
+        shortTag: "B版 · 女朋友家",
+        desc: "充分利用您的 4 年自重训练功底：采用 3~4 秒慢离心、底部停顿与高阶自重变式制造机械张力，一对 3kg 哑铃用于高频肩袖、手臂泵感与机械递减组。",
+        days: {
+          1: {
+            title: "Day 1 · 胸 + 手臂",
+            subtitle: "慢离心自重俯卧撑 + 3kg 机械递减夹胸 + 手臂高频泵感",
+            estMinutes: 50,
+            exercises: [
+              { id: "B1_w1", phase: "热身激活", pose: "warmup_upper", name: "肩胛激活 + 开合跳 + 标准俯卧撑热身", muscle: "全身升温 / 胸肩预热", sets: 2, reps: "开合跳 30 秒 + 俯卧撑 12 次", workSec: 45, restSec: 30, cue: "快速提升体温，润滑肩肘腕关节" },
+              { id: "B1_c1", phase: "胸部主项", pose: "pushup", name: "慢速标准俯卧撑（3-1-1 节奏控制）", muscle: "整体胸大肌", sets: 4, reps: "12~18 次", workSec: 50, restSec: 60, cue: "下落默数 3 秒，胸部贴近地面停顿 1 秒，爆发力推起" },
+              { id: "B1_c2", phase: "胸肌多角度", pose: "step_decline_pushup", name: "垫高脚俯卧撑（脚搭床沿/矮凳）或 宽距俯卧撑", muscle: "上胸肌束 / 胸肌外沿", sets: 3, reps: "12~15 次", workSec: 45, restSec: 60, cue: "利用床沿或稳固矮凳垫高双脚，保持核心绷紧不塌腰" },
+              { id: "B1_c3", phase: "机械递减组", pose: "floor_db_fly", name: "俯卧撑至力竭前1次 + 立刻仰卧 3kg 哑铃飞鸟夹胸", muscle: "胸大肌极限代谢泵感", sets: 3, reps: "俯卧撑 RIR 1 + 3kg 飞鸟 20 次", workSec: 60, restSec: 60, cue: "俯卧撑做不动后立刻仰卧拿起一对 3kg 哑铃慢速夹胸，榨干胸肌" },
+              { id: "B1_a1", phase: "手臂三头", pose: "diamond_pushup", name: "钻石俯卧撑（双手拇指食指呈三角）", muscle: "肱三头肌主导", sets: 3, reps: "10~15 次", workSec: 45, restSec: 60, cue: "大臂贴近身体两侧，专注三头肌发力" },
+              { id: "B1_a2", phase: "手臂高频泵感", pose: "db_curl", name: "一对 3kg 哑铃高频交替弯举 + 颈后臂屈伸", muscle: "肱二头肌 + 肱三头肌", sets: 3, reps: "弯举 25 次 + 臂屈伸 20 次", workSec: 55, restSec: 45, cue: "轻重量靠高次数与顶峰挤压制造强烈酸胀泵感" },
+              { id: "B1_s1", phase: "拉伸收尾", pose: "stretch", name: "胸大肌门框拉伸 + 手臂二头/三头拉伸", muscle: "柔韧恢复", sets: 1, reps: "每侧 40 秒 × 2 轮", workSec: 180, restSec: 0, cue: "放松紧绷的胸前肌群" }
+            ]
+          },
+          2: {
+            title: "Day 2 · 背 + 肩",
+            subtitle: "等长夹背 + 倒V派克推举 + 3kg 中后束高密度灼烧",
+            estMinutes: 50,
+            exercises: [
+              { id: "B2_w1", phase: "热身激活", pose: "warmup_upper", name: "胸椎伸展 + 俯身 YTW + 肩袖绕环", muscle: "肩袖 / 上背激活", sets: 2, reps: "每项 12 次", workSec: 45, restSec: 30, cue: "唤醒肩胛骨周围稳定肌群" },
+              { id: "B2_b1", phase: "背部厚度", pose: "bent_over_row", name: "3kg 哑铃俯身等长划船（顶峰夹背停顿 2 秒）", muscle: "背阔肌 / 菱形肌", sets: 4, reps: "18~20 次（每下顶峰夹紧 2 秒）", workSec: 55, restSec: 45, cue: "轻重量下靠极致的顶峰等长收缩建立背部神经募集" },
+              { id: "B2_b2", phase: "后链控制", pose: "superman", name: "俯卧超人式划船 / 鸟狗式核心控制", muscle: "下背 / 竖脊肌 / 抗旋稳定", sets: 3, reps: "15 次 / 侧", workSec: 45, restSec: 45, cue: "手脚向远端延伸而非盲目仰头，动作缓慢受控" },
+              { id: "B2_b3", phase: "后束雕刻", pose: "rear_delt_fly", name: "一对 3kg 哑铃俯身“W”字 + “T”字后束提拉", muscle: "三角肌后束 / 中下斜方肌", sets: 3, reps: "20 次", workSec: 45, restSec: 45, cue: "3kg 哑铃正是雕刻后束与改善体态的黄金重量" },
+              { id: "B2_sh1", phase: "肩部推举", pose: "pike_pushup", name: "派克俯卧撑（Pike Push-up，臀部抬高倒 V 型）", muscle: "三角肌前束 / 中束（自重推举）", sets: 4, reps: "8~15 次", workSec: 45, restSec: 75, cue: "头顶朝双手前方触地（形成三角轨迹），推起时顶峰耸肩发力" },
+              { id: "B2_sh2", phase: "中束灼烧", pose: "lateral_raise", name: "一对 3kg 哑铃高次数侧平举 + 前平举组合", muscle: "三角肌中束 / 前束", sets: 4, reps: "侧平举 22 次 + 前平举 12 次", workSec: 55, restSec: 45, cue: "组间严格 ≤45 秒，保持持续张力不彻底放下手臂" },
+              { id: "B2_s1", phase: "拉伸收尾", pose: "stretch", name: "猫式背阔拉伸 + 三角肌交叉拉伸", muscle: "背肩放松", sets: 1, reps: "每侧 40 秒 × 2 轮", workSec: 180, restSec: 0, cue: "缓解肩颈紧张" }
+            ]
+          },
+          3: {
+            title: "Day 3 · 下肢 + 腹部",
+            subtitle: "1.5次自重深蹲 + 单腿臀桥 + 静音友好箭步蹲",
+            estMinutes: 50,
+            exercises: [
+              { id: "B3_w1", phase: "热身激活", pose: "warmup_lower", name: "动态弓步转体 + 自重深蹲 + 双腿臀桥", muscle: "髋膝踝与臀腿唤醒", sets: 2, reps: "每项 12~15 次", workSec: 45, restSec: 30, cue: "充分打开髋屈肌，建立臀部发力感" },
+              { id: "B3_l1", phase: "下肢主项", pose: "bw_squat", name: "自重 1.5 次深蹲（蹲到底→起一半→再蹲到底→站起算1次）", muscle: "股四头肌 / 臀大肌", sets: 4, reps: "12~15 次", workSec: 55, restSec: 60, cue: "大幅延长底部高张力时间，4年自重基础也能练出强烈灼烧感" },
+              { id: "B3_l2", phase: "单侧臀部", pose: "single_glute_bridge", name: "单腿臀桥（顶峰夹紧停顿 2 秒）", muscle: "单侧臀大肌 / 腘绳肌", sets: 4, reps: "15 次 / 侧", workSec: 55, restSec: 45, cue: "骨盆保持水平不倾斜，靠臀大肌发力顶起髋部" },
+              { id: "B3_l3", phase: "单侧腿臀", pose: "lunge", name: "慢速反向箭步蹲 + 提膝（静音不扰民版）", muscle: "单侧臀腿 / 核心平衡 / 心肺", sets: 3, reps: "12~15 次 / 侧", workSec: 55, restSec: 60, cue: "向后迈步下蹲 2 秒，前腿蹬起顺势提膝，对楼层隔音完全友好" },
+              { id: "B3_c1", phase: "腹部雕刻", pose: "core_crunch", name: "仰卧举腿卷腹 / 自行车卷腹", muscle: "腹直肌 / 腹内外斜肌", sets: 3, reps: "15~20 次 / 侧", workSec: 45, restSec: 45, cue: "转体时用对侧肩部去靠近膝盖，而非用手掰脖子" },
+              { id: "B3_c2", phase: "核心抗旋", pose: "plank_core", name: "动态高低平板支撑 或 抱 3kg 哑铃俄罗斯转体", muscle: "核心综合稳定", sets: 3, reps: "45 秒持续控制", workSec: 45, restSec: 45, cue: "腹部持续收紧，控制节奏不甩动" },
+              { id: "B3_s1", phase: "拉伸收尾", pose: "stretch", name: "股四头肌 + 臀肌 + 髂腰肌静态拉伸", muscle: "下肢柔韧恢复", sets: 1, reps: "每侧 40 秒 × 2 轮", workSec: 180, restSec: 0, cue: "放松下肢肌群" }
+            ]
+          },
+          4: {
+            title: "Day 4 · 有氧休息",
+            subtitle: "户外快走/慢跑或室内低冲击有氧 + 恢复拉伸",
+            estMinutes: 45,
+            exercises: [
+              { id: "B4_c1", phase: "稳态燃脂有氧", pose: "cardio", name: "户外快走 / 慢跑 或 室内低冲击有氧跟练", muscle: "脂肪消耗 / 心肺恢复", sets: 1, reps: "35 分钟连续计时（60%~70% 最大心率）", workSec: 2100, restSec: 60, cue: "保持呼吸平稳微汗节奏，补充热量缺口" },
+              { id: "B4_s1", phase: "全身拉伸", pose: "stretch", name: "全身静态拉伸与肩颈放松", muscle: "全面恢复", sets: 1, reps: "8 分钟自由拉伸", workSec: 480, restSec: 0, cue: "为下一轮 Day 1 循环蓄力" }
+            ]
+          }
+        }
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "workmode_cardflow_v2";
+
+    let state = {
+      env: "A",
+      soundEnabled: true,
+      sessionSeconds: 0,
+      completedDays: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API BEEP SYNTHESIZER (COUNTDOWN + DISTINCT LAST 5s ALERT)
     // =========================================================================
     let audioCtx = null;
 
-    function ensureAudioUnlocked() {
+    function unlockAudio() {
       if (!state.soundEnabled) return;
       try {
         if (!audioCtx) {
@@ -347,81 +945,77 @@
       } catch (e) {}
     }
 
-    /**
-     * Plays a crisp countdown tick at remaining seconds 5, 4, 3, 2, 1.
-     * Final 1-second tick gets a slightly higher pitch so the user feels the final beat.
-     */
-    function playCountdownTick(secLeft) {
+    function playTone(freq, delay, duration, peakGain = 0.25, waveType = "triangle") {
       if (!state.soundEnabled) return;
       try {
-        ensureAudioUnlocked();
+        unlockAudio();
         if (!audioCtx) return;
-
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-
-        const isFinalBeat = secLeft === 1;
-        osc.type = isFinalBeat ? "sawtooth" : "sine";
-        const freq = isFinalBeat ? 1046.5 : 783.99;
-        const dur = isFinalBeat ? 0.14 : 0.09;
-        const peakGain = isFinalBeat ? 0.34 : 0.24;
-
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, now + delay);
+        gain.gain.setValueAtTime(0.001, now + delay);
+        gain.gain.exponentialRampToValueAtTime(peakGain, now + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.02);
+        osc.start(now + delay);
+        osc.stop(now + delay + duration + 0.02);
       } catch (e) {}
     }
 
     function playChime(type = "restStart") {
       if (!state.soundEnabled) return;
-      try {
-        ensureAudioUnlocked();
-        if (!audioCtx) return;
+      const patterns = {
+        restStart: [
+          { f: 659.25, t: 0, d: 0.14, g: 0.28, w: "triangle" },
+          { f: 523.25, t: 0.18, d: 0.24, g: 0.28, w: "triangle" }
+        ],
+        workStart: [
+          { f: 880, t: 0, d: 0.11, g: 0.3, w: "triangle" },
+          { f: 880, t: 0.16, d: 0.11, g: 0.3, w: "triangle" },
+          { f: 1174.66, t: 0.32, d: 0.3, g: 0.34, w: "triangle" }
+        ],
+        complete: [
+          { f: 523.25, t: 0, d: 0.14, g: 0.28, w: "triangle" },
+          { f: 659.25, t: 0.16, d: 0.14, g: 0.28, w: "triangle" },
+          { f: 783.99, t: 0.32, d: 0.14, g: 0.28, w: "triangle" },
+          { f: 1046.5, t: 0.48, d: 0.38, g: 0.32, w: "triangle" }
+        ]
+      };
+      const notes = patterns[type] || patterns.workStart;
+      notes.forEach(n => playTone(n.f, n.t, n.d, n.g, n.w));
+    }
 
-        const now = audioCtx.currentTime;
-        const patterns = {
-          // Distinct double low-mid tone when entering Rest (0s completion of work set)
-          restStart: [
-            { f: 659.25, t: 0, d: 0.14 },
-            { f: 523.25, t: 0.18, d: 0.22 }
-          ],
-          // Crisp triple rising tone when Rest ends & Next Set begins
-          workStart: [
-            { f: 880, t: 0, d: 0.12 },
-            { f: 880, t: 0.18, d: 0.12 },
-            { f: 1174.66, t: 0.36, d: 0.28 }
-          ],
-          // Victory fanfare when all cards finished
-          complete: [
-            { f: 523.25, t: 0, d: 0.14 },
-            { f: 659.25, t: 0.16, d: 0.14 },
-            { f: 783.99, t: 0.32, d: 0.14 },
-            { f: 1046.5, t: 0.48, d: 0.38 }
-          ]
-        };
+    /**
+     * Per-second countdown audio feedback:
+     * - remaining > 5s: soft rhythmic tick (440 Hz sine, subtle)
+     * - remaining 5..1s:
+     *    - WORK (prepare to STOP): sharp double-pulse alert (987Hz -> 740Hz)
+     *    - REST (prepare to START): rising pitch energetic chirp (increasing from 784Hz to 1175Hz)
+     */
+    function playCountdownTick(remainingSec, stepType) {
+      if (!state.soundEnabled || remainingSec <= 0) return;
 
-        const notes = patterns[type] || patterns.workStart;
-        notes.forEach(n => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-          gain.gain.setValueAtTime(0.001, now + n.t);
-          gain.gain.exponentialRampToValueAtTime(0.28, now + n.t + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + n.t);
-          osc.stop(now + n.t + n.d + 0.03);
-        });
-      } catch (e) {}
+      if (remainingSec > 5) {
+        // Gentle metronome tick every second
+        playTone(440, 0, 0.045, 0.075, "sine");
+        return;
+      }
+
+      // Last 5 seconds: distinct, louder, unmistakable sound
+      if (stepType === "WORK") {
+        // Preparing to STOP: crisp descending double-beep alert
+        playTone(1046.5, 0, 0.09, 0.28, "square");
+        playTone(783.99, 0.11, 0.12, 0.24, "triangle");
+      } else {
+        // REST -> Preparing to START: rising tension pitch as countdown approaches 0
+        const risingFreqs = { 5: 783.99, 4: 880.0, 3: 987.77, 2: 1046.5, 1: 1174.66 };
+        const f = risingFreqs[remainingSec] || 987.77;
+        playTone(f, 0, 0.16, 0.30, "sawtooth");
+        playTone(f * 1.5, 0, 0.14, 0.14, "sine");
+      }
     }
 
     function toggleSound() {
@@ -429,9 +1023,9 @@
       saveState();
       updateSoundButton();
       if (state.soundEnabled) {
-        ensureAudioUnlocked();
-        playCountdownTick(1);
-        showToast("已开启最后 5 秒倒计时提示音", "emerald");
+        unlockAudio();
+        playChime("workStart");
+        showToast("已开启倒计时与最后5秒提示音", "emerald");
       } else {
         showToast("已切换为静音模式", "amber");
       }
@@ -445,7 +1039,7 @@
     // =========================================================================
     // 5. GLOBAL 1.5-HOUR (90 MIN) SESSION STOPWATCH
     // =========================================================================
-    const SESSION_CAP_SEC = 90 * 60; // 5400s
+    const SESSION_CAP_SEC = 90 * 60;
     let sessionTimerId = null;
     let isSessionRunning = false;
     let warned75 = false;
@@ -484,6 +1078,7 @@
 
     function startSessionTimer() {
       if (isSessionRunning) return;
+      unlockAudio();
       isSessionRunning = true;
       renderTopSessionTimer();
       sessionTimerId = setInterval(() => {
@@ -538,17 +1133,12 @@
     let stepTimerId = null;
     let isStepPaused = false;
 
-    /**
-     * Expands a Day's exercise list into a linear, hands-free card sequence:
-     * [Work Card (Set 1)] -> [Rest Card] -> [Work Card (Set 2)] -> ... -> [Complete Card]
-     */
     function buildFlowDeck(envKey, dayNum) {
       const dayObj = WORKOUT_PLANS[envKey].days[dayNum];
       const steps = [];
 
       dayObj.exercises.forEach((ex, exIdx) => {
         for (let s = 1; s <= ex.sets; s++) {
-          // 1. Work / Exercise Set Card
           steps.push({
             type: "WORK",
             exIdx,
@@ -558,11 +1148,9 @@
             durationSec: ex.workSec
           });
 
-          // 2. Rest Card (inserted after every set except the very last set of the entire workout)
           const isVeryLastExercise = exIdx === dayObj.exercises.length - 1;
           const isVeryLastSet = s === ex.sets;
           if (!(isVeryLastExercise && isVeryLastSet) && ex.restSec > 0) {
-            // Determine what comes right after this rest for preview
             let nextEx = ex;
             let nextSet = s + 1;
             if (isVeryLastSet) {
@@ -582,7 +1170,6 @@
         }
       });
 
-      // 3. Final Completion Celebration Card
       steps.push({
         type: "COMPLETE",
         dayTitle: dayObj.title
@@ -592,14 +1179,12 @@
     }
 
     function launchDayFlow(dayNum) {
-      // Unlock AudioContext on user tap/click
-      ensureAudioUnlocked();
+      unlockAudio();
 
       activeDayNum = dayNum;
       deckSteps = buildFlowDeck(state.env, dayNum);
       currentStepIdx = 0;
 
-      // Auto-start global 1.5h stopwatch if not yet running
       if (!isSessionRunning) {
         startSessionTimer();
       }
@@ -607,7 +1192,7 @@
       document.getElementById("view-hub").classList.add("hidden");
       document.getElementById("view-player").classList.remove("hidden");
 
-      enterStep(0, false);
+      enterStep(0, true);
     }
 
     function exitFlowToHub() {
@@ -656,36 +1241,38 @@
       stopStepTimer();
       stepTimerId = setInterval(() => {
         if (isStepPaused) return;
+        const step = deckSteps[currentStepIdx];
+        if (!step) return;
+
         if (stepRemainingSec > 1) {
           stepRemainingSec -= 1;
-          // Play crisp 5-second countdown tick at 5, 4, 3, 2, 1 seconds remaining
-          if (stepRemainingSec >= 1 && stepRemainingSec <= 5) {
-            playCountdownTick(stepRemainingSec);
-          }
+          playCountdownTick(stepRemainingSec, step.type);
           updateLiveTimerDOM();
         } else {
           stepRemainingSec = 0;
           updateLiveTimerDOM();
           stopStepTimer();
-          // Automatically transition to the next card in sequence (0s chime handled in enterStep)
           advanceCard(false);
         }
       }, 1000);
     }
 
     function toggleCardTimer() {
-      ensureAudioUnlocked();
+      unlockAudio();
       const step = deckSteps[currentStepIdx];
       if (!step || step.type === "COMPLETE") return;
       isStepPaused = !isStepPaused;
       renderTransportBar();
       const statusBadge = document.getElementById("card-timer-status");
       if (statusBadge) {
-        statusBadge.textContent = isStepPaused ? "PAUSED // 已暂停" : (step.type === "REST" ? "AUTO REST // 后5秒响铃" : "ACTIVE // 后5秒响铃");
+        statusBadge.textContent = isStepPaused
+          ? "PAUSED // 已暂停"
+          : (step.type === "REST" ? "AUTO REST // 到点自动跳下组" : "ACTIVE // 到点自动进休息");
       }
     }
 
     function adjustCurrentRest(deltaSec) {
+      unlockAudio();
       const step = deckSteps[currentStepIdx];
       if (!step || step.type !== "REST") return;
       stepRemainingSec = Math.max(5, stepRemainingSec + deltaSec);
@@ -696,12 +1283,14 @@
     }
 
     function prevCard() {
+      unlockAudio();
       if (currentStepIdx > 0) {
         enterStep(currentStepIdx - 1, false);
       }
     }
 
     function advanceCard(manualTrigger = false) {
+      unlockAudio();
       if (currentStepIdx < deckSteps.length - 1) {
         enterStep(currentStepIdx + 1, true);
       } else {
@@ -713,6 +1302,9 @@
       const timeEl = document.getElementById("card-countdown-text");
       const barEl = document.getElementById("card-countdown-bar");
       const cardEl = document.getElementById("flow-main-card");
+      const alertHintEl = document.getElementById("card-last5-hint");
+      const step = deckSteps[currentStepIdx];
+
       if (timeEl) {
         timeEl.textContent = formatMMSS(stepRemainingSec);
       }
@@ -720,12 +1312,25 @@
         const pct = Math.max(0, Math.min(100, (stepRemainingSec / stepTotalSec) * 100));
         barEl.style.width = `${pct}%`;
       }
-      // Subtle visual urgency when <= 5 seconds remain
-      if (cardEl) {
-        if (stepRemainingSec > 0 && stepRemainingSec <= 5) {
-          cardEl.classList.add("urgent-glow");
+
+      const isUrgent = stepRemainingSec > 0 && stepRemainingSec <= 5;
+      if (cardEl && step) {
+        cardEl.classList.remove("urgent-glow", "urgent-start-glow");
+        if (isUrgent) {
+          cardEl.classList.add(step.type === "WORK" ? "urgent-glow" : "urgent-start-glow");
+        }
+      }
+      if (alertHintEl && step) {
+        if (isUrgent) {
+          alertHintEl.classList.remove("hidden");
+          alertHintEl.textContent = step.type === "WORK"
+            ? `⚠️ 最后 ${stepRemainingSec} 秒 · 准备停止`
+            : `⚡ 最后 ${stepRemainingSec} 秒 · 准备开始`;
+          alertHintEl.className = step.type === "WORK"
+            ? "inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse"
+            : "inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 animate-pulse";
         } else {
-          cardEl.classList.remove("urgent-glow");
+          alertHintEl.classList.add("hidden");
         }
       }
     }
@@ -763,7 +1368,6 @@
       const step = deckSteps[currentStepIdx];
       const stage = document.getElementById("active-card-stage");
 
-      // Header progress
       document.getElementById("flow-day-title").textContent = `${WORKOUT_PLANS[env].shortTag} · ${dayObj.title}`;
       document.getElementById("flow-step-counter").textContent = `卡片进度 ${currentStepIdx + 1} / ${deckSteps.length}`;
       const overallPct = Math.round(((currentStepIdx + 1) / deckSteps.length) * 100);
@@ -771,7 +1375,6 @@
 
       renderTransportBar();
 
-      // CASE A: WORK / EXERCISE CARD
       if (step.type === "WORK") {
         const ex = step.ex;
         const accentText = env === "A" ? "text-emerald-400" : "text-amber-400";
@@ -779,49 +1382,55 @@
         const accentBorder = env === "A" ? "border-emerald-500/40" : "border-amber-500/40";
 
         stage.innerHTML = `
-          <div id="flow-main-card" class="landscape-split-card card-enter bg-workcard border ${accentBorder} rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
-            <!-- Left Column in Landscape: SVG + Badges + Title -->
-            <div class="landscape-left-col space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold ${env === "A" ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}">
-                    ${ex.phase}
-                  </span>
-                  <span class="text-xs text-slate-400 hidden sm:inline">${ex.muscle}</span>
-                </div>
-                <div class="px-3 py-1 rounded-xl bg-workbg border border-workborder font-mono text-xs sm:text-sm font-bold text-white tabular-nums">
-                  第 <span class="${accentText} text-base">${step.setNum}</span> / ${step.totalSets} 组
-                </div>
+          <div id="flow-main-card" class="card-enter bg-workcard border ${accentBorder} rounded-3xl p-4 sm:p-7 shadow-2xl space-y-3 sm:space-y-5">
+            <!-- Top Badges -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 sm:py-1 rounded-lg text-xs font-mono font-bold ${env === "A" ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}">
+                  ${ex.phase}
+                </span>
+                <span class="text-xs text-slate-400">${ex.muscle}</span>
               </div>
-
-              <div>
-                <h2 class="landscape-title text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
-                  ${ex.name}
-                </h2>
-                <div class="mt-1 inline-flex items-center gap-2 text-xs sm:text-sm font-mono font-semibold text-amber-400">
-                  <span>🎯 ${ex.reps}</span>
-                </div>
-              </div>
-
-              <div class="landscape-svg-box rounded-2xl overflow-hidden border border-workborder bg-workbg aspect-[240/145]">
-                ${getPoseSVG(ex.pose, env)}
+              <div class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-xl bg-workbg border border-workborder font-mono text-xs sm:text-sm font-bold text-white tabular-nums">
+                第 <span class="${accentText} text-sm sm:text-base">${step.setNum}</span> / ${step.totalSets} 组
               </div>
             </div>
 
-            <!-- Right Column in Landscape: Live Timer + Cue -->
-            <div class="landscape-right-col space-y-4">
-              <div class="landscape-timer-box bg-workbg border border-workborder rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2">
-                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <span id="card-timer-status">ACTIVE // 后5秒响铃</span>
-                  <span>休 ${ex.restSec}s</span>
+            <!-- Visual SVG Diagram + Live Auto-Advance Timer Split (Optimized for Portrait & iPhone Landscape) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch landscape-card-grid">
+              <!-- Left: SVG + Cue -->
+              <div class="md:col-span-6 flex flex-col gap-2">
+                <div class="rounded-2xl overflow-hidden border border-workborder bg-workbg aspect-[240/145] landscape-svg-wrap">
+                  ${getPoseSVG(ex.pose, env)}
+                </div>
+                <div class="hidden md:block landscape-cue-box bg-workbg/80 border border-workborder rounded-xl p-3 text-xs text-slate-300 leading-relaxed">
+                  <span class="font-semibold text-white">💡 要点：</span>${ex.cue}
+                </div>
+              </div>
+
+              <!-- Right: Title + Auto Timer Box -->
+              <div class="md:col-span-6 bg-workbg border border-workborder rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2">
+                <div>
+                  <h2 class="text-base sm:text-xl font-extrabold text-white tracking-tight leading-snug">
+                    ${ex.name}
+                  </h2>
+                  <div class="mt-1 inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono font-semibold text-amber-400">
+                    <span>🎯 目标：${ex.reps}</span>
+                  </div>
                 </div>
 
-                <div class="my-1 text-center">
-                  <div id="card-countdown-text" class="font-mono text-5xl sm:text-6xl font-bold ${accentText} tabular-nums tracking-tight">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <span id="card-timer-status">ACTIVE // 到点自动进休息</span>
+                  <span>组后休 ${ex.restSec}s</span>
+                </div>
+
+                <div class="text-center space-y-1">
+                  <div id="card-countdown-text" class="landscape-timer-num font-mono text-5xl sm:text-6xl font-bold ${accentText} tabular-nums tracking-tight">
                     ${formatMMSS(stepRemainingSec)}
                   </div>
-                  <div class="landscape-subhint text-[11px] text-slate-500 mt-1">
-                    最后 5 秒自动嘀嗒提示，归零自动进休息
+                  <div id="card-last5-hint" class="hidden"></div>
+                  <div class="landscape-hide-note text-[11px] text-slate-500">
+                    做完本组可提前点下方“完成本组”，或等倒计时结束自动跳转
                   </div>
                 </div>
 
@@ -829,87 +1438,91 @@
                   <div id="card-countdown-bar" class="h-full ${accentBg} transition-all duration-300 rounded-full" style="width: 100%"></div>
                 </div>
               </div>
+            </div>
 
-              <div class="landscape-cue bg-workbg/80 border border-workborder rounded-2xl p-3.5 sm:p-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                <span class="font-semibold text-white">💡 动作要点：</span>${ex.cue}
-              </div>
+            <!-- Mobile Portrait Execution Cue -->
+            <div class="md:hidden landscape-cue-box bg-workbg/80 border border-workborder rounded-2xl p-3 text-xs text-slate-300 leading-relaxed">
+              <span class="font-semibold text-white">💡 动作要点：</span>${ex.cue}
             </div>
           </div>
         `;
+        updateLiveTimerDOM();
         return;
       }
 
-      // CASE B: REST CARD (WITH UPCOMING EXERCISE PREVIEW)
       if (step.type === "REST") {
         const nextEx = step.nextEx;
         stage.innerHTML = `
-          <div id="flow-main-card" class="landscape-split-card card-enter bg-workcard border border-amber-500/40 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
-            <!-- Left Column in Landscape: Upcoming Exercise & SVG -->
-            <div class="landscape-left-col space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-mono font-bold text-emerald-400 uppercase">UP NEXT // 下一组预告</span>
-                <span class="text-xs font-mono text-slate-400">第 ${step.nextSet} / ${step.nextTotalSets} 组</span>
-              </div>
-
-              <div class="landscape-svg-box rounded-2xl overflow-hidden border border-workborder bg-workbg aspect-[240/145]">
-                ${getPoseSVG(nextEx.pose, env)}
-              </div>
-
-              <div class="space-y-0.5">
-                <h3 class="landscape-title text-base sm:text-lg font-bold text-white truncate">${nextEx.name}</h3>
-                <p class="text-xs font-mono text-amber-300">目标：${nextEx.reps}</p>
-                <p class="landscape-cue text-xs text-slate-400 line-clamp-2">${nextEx.cue}</p>
-              </div>
+          <div id="flow-main-card" class="card-enter bg-workcard border border-amber-500/40 rounded-3xl p-4 sm:p-7 shadow-2xl space-y-3 sm:space-y-5">
+            <!-- Top Badge -->
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-lg text-xs font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                REST INTERVAL // 组间休息中
+              </span>
+              <span id="card-timer-status" class="text-xs font-mono text-amber-400">
+                AUTO REST // 到点自动跳下组
+              </span>
             </div>
 
-            <!-- Right Column in Landscape: Giant Rest Countdown + +/-10s -->
-            <div class="landscape-right-col">
-              <div class="landscape-timer-box bg-workbg border border-workborder rounded-2xl p-4 sm:p-6 text-center space-y-2.5 flex-1 flex flex-col justify-center">
-                <div class="flex items-center justify-between text-[11px] font-mono text-amber-400">
-                  <span>REST // 组间休息</span>
-                  <span id="card-timer-status">后5秒响铃</span>
-                </div>
-
-                <div class="landscape-subhint text-xs text-slate-400">调整呼吸 · 准备下一组</div>
-                <div id="card-countdown-text" class="font-mono text-6xl sm:text-7xl font-bold text-amber-400 tabular-nums tracking-tight">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch landscape-card-grid">
+              <!-- Giant Rest Countdown -->
+              <div class="md:col-span-6 bg-workbg border border-workborder rounded-2xl p-4 sm:p-5 text-center flex flex-col justify-center space-y-2.5">
+                <div class="landscape-hide-note text-xs text-slate-400">调整呼吸 · 补充水分 · 准备下一组</div>
+                <div id="card-countdown-text" class="landscape-timer-num font-mono text-5xl sm:text-6xl font-bold text-amber-400 tabular-nums tracking-tight">
                   ${formatMMSS(stepRemainingSec)}
                 </div>
+                <div id="card-last5-hint" class="hidden"></div>
 
-                <div class="max-w-md mx-auto w-full h-2 bg-workcard rounded-full overflow-hidden">
+                <div class="w-full h-2 bg-workcard rounded-full overflow-hidden">
                   <div id="card-countdown-bar" class="h-full bg-amber-400 transition-all duration-300 rounded-full" style="width: 100%"></div>
                 </div>
 
                 <div class="pt-1 flex items-center justify-center gap-2.5">
                   <button type="button" onclick="adjustCurrentRest(-10)" class="px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-workcard hover:bg-workcard2 border border-workborder text-slate-300 transition cursor-pointer">
-                    -10s
+                    -10 秒
                   </button>
                   <button type="button" onclick="adjustCurrentRest(10)" class="px-3.5 py-1.5 rounded-xl font-mono text-xs font-semibold bg-workcard hover:bg-workcard2 border border-workborder text-slate-300 transition cursor-pointer">
-                    +10s
+                    +10 秒
                   </button>
+                </div>
+              </div>
+
+              <!-- Next Upcoming Exercise Preview -->
+              <div class="md:col-span-6 bg-workbg/90 border border-workborder rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-mono font-bold text-emerald-400 uppercase">UP NEXT // 即将开始</span>
+                  <span class="text-xs font-mono text-slate-400">第 ${step.nextSet} / ${step.nextTotalSets} 组</span>
+                </div>
+                <div class="w-full aspect-[240/145] landscape-svg-wrap rounded-xl overflow-hidden border border-workborder">
+                  ${getPoseSVG(nextEx.pose, env)}
+                </div>
+                <div class="min-w-0 space-y-0.5">
+                  <h3 class="text-sm sm:text-base font-bold text-white truncate">${nextEx.name}</h3>
+                  <p class="text-xs font-mono text-amber-300">目标：${nextEx.reps}</p>
                 </div>
               </div>
             </div>
           </div>
         `;
+        updateLiveTimerDOM();
         return;
       }
 
-      // CASE C: COMPLETION CARD
       if (step.type === "COMPLETE") {
         stage.innerHTML = `
-          <div id="flow-main-card" class="card-enter bg-workcard border border-emerald-500/50 rounded-3xl p-6 sm:p-10 text-center shadow-2xl space-y-5">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-3xl">
+          <div id="flow-main-card" class="card-enter bg-workcard border border-emerald-500/50 rounded-3xl p-6 sm:p-10 text-center shadow-2xl space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-2xl">
               🏆
             </div>
             <div class="space-y-1.5">
               <span class="text-xs font-mono font-bold text-emerald-400 tracking-wider">SESSION COMPLETED</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">${step.dayTitle} · 全部完成！</h2>
+              <h2 class="text-xl sm:text-3xl font-extrabold text-white">${step.dayTitle} · 全部完成！</h2>
               <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
                 已自动为您标记今日循环完成。当前累计训练时长：<span class="font-mono text-emerald-400 font-bold">${formatHHMMSS(state.sessionSeconds)}</span>（控制在 1.5h 黄金区间内）。
               </p>
             </div>
-            <div class="pt-2 flex flex-wrap justify-center gap-3">
-              <button type="button" onclick="exitFlowToHub()" class="px-6 py-3 rounded-xl text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-lg cursor-pointer">
+            <div class="pt-1 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="exitFlowToHub()" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-lg cursor-pointer">
                 返回四日循环主页
               </button>
             </div>
@@ -925,7 +1538,6 @@
       state.env = envKey;
       saveState();
 
-      // If currently inside a player deck, rebuild deck cleanly at step 0
       if (activeDayNum !== null) {
         deckSteps = buildFlowDeck(state.env, activeDayNum);
         enterStep(0, false);
@@ -940,18 +1552,16 @@
       const env = state.env;
       const plan = WORKOUT_PLANS[env];
 
-      // Update Top Switcher Buttons
       const btnA = document.getElementById("env-btn-A");
       const btnB = document.getElementById("env-btn-B");
       if (env === "A") {
-        btnA.className = "flex-1 md:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer";
-        btnB.className = "flex-1 md:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer";
+        btnA.className = "flex-1 md:flex-initial px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-pointer";
+        btnB.className = "flex-1 md:flex-initial px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer";
       } else {
-        btnB.className = "flex-1 md:flex-initial px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer";
-        btnA.className = "flex-1 md:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer";
+        btnB.className = "flex-1 md:flex-initial px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 cursor-pointer";
+        btnA.className = "flex-1 md:flex-initial px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200 border border-transparent cursor-pointer";
       }
 
-      // Banner info
       const badge = document.getElementById("hub-env-badge");
       badge.textContent = plan.name;
       badge.className = env === "A"
@@ -960,7 +1570,6 @@
 
       document.getElementById("hub-env-desc").textContent = plan.desc;
 
-      // Render 4 Day Cards
       const grid = document.getElementById("day-cards-grid");
       grid.innerHTML = "";
 
@@ -973,40 +1582,40 @@
         const card = document.createElement("button");
         card.type = "button";
         card.onclick = () => launchDayFlow(dayNum);
-        card.className = `group text-left bg-workcard hover:bg-workcard2 border ${
+        card.className = `day-card-btn group text-left bg-workcard hover:bg-workcard2 border ${
           isDone ? "border-emerald-500/45" : "border-workborder hover:border-emerald-500/50"
         } rounded-2xl p-4 sm:p-5 transition-all flex flex-col justify-between gap-4 shadow-sm hover:shadow-xl cursor-pointer`;
 
         card.innerHTML = `
           <div class="flex items-start justify-between gap-3 w-full">
-            <div class="space-y-1">
+            <div class="space-y-1 min-w-0">
               <div class="flex items-center gap-2">
                 <span class="text-xs font-mono font-bold ${env === "A" ? "text-emerald-400" : "text-amber-400"}">
                   CYCLE 0${dayNum}
                 </span>
                 ${isDone ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ 已完成</span>` : ``}
               </div>
-              <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-emerald-300 transition">
+              <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-300 transition truncate">
                 ${d.title}
               </h3>
               <p class="text-xs text-slate-400 line-clamp-1">${d.subtitle}</p>
             </div>
 
-            <div class="w-24 sm:w-28 aspect-[240/145] shrink-0 rounded-xl overflow-hidden border border-workborder bg-workbg">
+            <div class="day-card-preview w-24 sm:w-28 aspect-[240/145] shrink-0 rounded-xl overflow-hidden border border-workborder bg-workbg">
               ${getPoseSVG(previewEx.pose, env)}
             </div>
           </div>
 
           <div class="pt-3 border-t border-workborder/70 flex items-center justify-between w-full text-xs">
-            <div class="flex items-center gap-3 font-mono text-slate-400 tabular-nums">
-              <span>${d.exercises.length} 个动作</span>
+            <div class="flex items-center gap-2 sm:gap-3 font-mono text-slate-400 tabular-nums">
+              <span>${d.exercises.length} 动作</span>
               <span>·</span>
-              <span>共 ${totalSets} 组</span>
+              <span>${totalSets} 组</span>
               <span>·</span>
-              <span>约 ${d.estMinutes}m</span>
+              <span>~${d.estMinutes}m</span>
             </div>
             <span class="inline-flex items-center gap-1 font-bold ${env === "A" ? "text-emerald-400" : "text-amber-400"} group-hover:translate-x-0.5 transition-transform">
-              <span>进入卡片流</span>
+              <span>开始</span>
               <span>→</span>
             </span>
           </div>
@@ -1083,14 +1692,20 @@
     }
 
     function openOfflineHelp() {
-      document.getElementById("info-modal-title").textContent = "保存为本地独立网页（离线可用）";
+      document.getElementById("info-modal-title").textContent = "添加到手机桌面 & 离线保存";
       document.getElementById("info-modal-body").innerHTML = `
-        <p>本网页所有代码、矢量动作图解与 Web Audio 提示音均内置于<strong>单个 HTML 文件</strong>中：</p>
-        <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
-          <li>在当前浏览器页面按 <kbd class="px-1.5 py-0.5 bg-workbg border border-workborder rounded font-mono text-xs">Ctrl + S</kbd>（Mac 按 <kbd class="px-1.5 py-0.5 bg-workbg border border-workborder rounded font-mono text-xs">Cmd + S</kbd>）。</li>
-          <li>保存格式选择“网页，仅 HTML (*.html)”到本地桌面或手机文件夹。</li>
-          <li>无网络时直接双击打开即可使用，环境偏好与打卡记录均自动本地缓存。</li>
-        </ol>
+        <div class="space-y-2">
+          <p class="font-semibold text-emerald-400">📱 iPhone 添加到主屏幕（专属图标）：</p>
+          <ol class="list-decimal list-inside space-y-1 text-slate-300">
+            <li>用 iPhone <strong>Safari 浏览器</strong>打开本页面。</li>
+            <li>点击底部工具栏的<strong>分享按钮</strong>（方框带向上箭头）。</li>
+            <li>向下滑动选择<strong>「添加到主屏幕」</strong>，即可生成带有专属训练图标的全屏 App。</li>
+          </ol>
+        </div>
+        <div class="pt-2 border-t border-workborder space-y-1.5">
+          <p class="font-semibold text-amber-400">💾 本地离线保存：</p>
+          <p class="text-slate-300">所有动作图解、图标与倒计时音效均已内置于单个 HTML 文件中，按 <kbd class="px-1.5 py-0.5 bg-workbg border border-workborder rounded font-mono text-xs">Cmd/Ctrl + S</kbd> 保存即可离线使用。</p>
+        </div>
       `;
       const m = document.getElementById("info-modal");
       m.classList.remove("hidden");
@@ -1125,10 +1740,12 @@
     // 8. INIT
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
+      generateAppleTouchIcon();
       loadState();
       updateSoundButton();
       renderTopSessionTimer();
       renderHub();
+      document.addEventListener("touchstart", unlockAudio, { once: true, passive: true });
     });
   </script>
 </body>
