@@ -883,54 +883,68 @@
       A: {
         name: "A版：自己家 (双24kg哑铃+垫+矮台)",
         shortTag: "A版 · 自己家",
-        desc: "严格适配您的真实条件：一对最高 24kg 哑铃 + 瑜伽垫 + 保加利亚深蹲矮台（无任何卧推凳）。已按 1.5 小时（90 分钟）高容量减脂塑形标准编排。",
+        desc: "严格适配您的真实条件：一对最高 24kg 哑铃 + 瑜伽垫 + 保加利亚深蹲矮台（无任何卧推凳）。所有动作已拆分为独立单动作卡片，按 1.5 小时（90 分钟）编排。",
         days: {
           1: {
             title: "Day 1 · 胸 + 手臂",
-            subtitle: "90分钟高容量 · 地面重负荷卧推 + 踩矮台垫高上胸 + 手臂超级组",
+            subtitle: "90分钟单动作流 · 地面卧推 + 矮台俯卧撑 + 独立手臂雕刻",
             estMinutes: 90,
             exercises: [
-              { id: "A1_w1", phase: "热身激活", poses: ["warmup_upper", "pushup"], name: "肩胛环绕 + 瑜伽垫俯卧撑热身", muscle: "肩袖 / 胸肩预热", sets: 3, reps: "15 次俯卧撑 + 肩袖绕环", workSec: 60, restSec: 45, cue: "在瑜伽垫上充分激活肩胛与胸肌，不力竭" },
-              { id: "A1_c1", phase: "胸部主项", pose: "floor_db_press", name: "地面哑铃平板卧推（瑜伽垫上执行，一对）", muscle: "整体胸大肌 / 三头", sets: 6, reps: "8~12 次（可用单边 20~24kg）", workSec: 60, restSec: 105, cue: "仰卧瑜伽垫屈膝踩实，下落至大臂轻触地面即爆发推起（避免手肘重砸地板），最后两组接近力竭前 1 次" },
-              { id: "A1_c2", phase: "上胸强化", pose: "step_decline_pushup", name: "脚垫高俯卧撑（双脚踩在保加利亚蹲矮台上）", muscle: "上胸肌束（完美替代上斜卧推）", sets: 5, reps: "10~15 次（下落 3 秒慢离心）", workSec: 55, restSec: 90, cue: "无需斜凳！利用保加利亚深蹲台垫高双脚形成约 25°~35° 倾角，重点轰击上胸锁骨部" },
-              { id: "A1_c3", phase: "胸肌孤立", pose: "floor_db_fly", name: "地面哑铃飞鸟（瑜伽垫上执行）", muscle: "胸肌内侧 / 胸大肌拉伸", sets: 5, reps: "12~15 次", workSec: 55, restSec: 75, cue: "微屈肘打开双臂，大臂后侧轻触瑜伽垫即夹胸合拢，顶峰挤压 1 秒" },
-              { id: "A1_c4", phase: "胸肌耐力收尾", pose: "pushup", name: "瑜伽垫慢速宽距俯卧撑（3-1-1 离心控制）", muscle: "胸肌外沿 / 代谢压力", sets: 4, reps: "12~15 次", workSec: 55, restSec: 75, cue: "下落默数 3 秒榨干胸部糖原，保持核心绷紧不塌腰" },
-              { id: "A1_a1", phase: "手臂二头", pose: "db_curl", name: "站姿哑铃交替弯举 / 锤式弯举（一对）", muscle: "肱二头肌 / 肱肌", sets: 5, reps: "10~12 次 / 侧", workSec: 55, restSec: 75, cue: "大臂贴紧躯干不晃腰，缓慢下放控制离心" },
-              { id: "A1_a2", phase: "手臂三头", poses: ["tricep_ext", "diamond_pushup"], name: "俯身哑铃臂屈伸 或 瑜伽垫钻石俯卧撑", muscle: "肱三头肌", sets: 5, reps: "12~15 次", workSec: 55, restSec: 75, cue: "三头肌充分伸展与顶峰收缩，组间严格卡表" },
-              { id: "A1_a3", phase: "手臂超级组", poses: ["db_curl", "tricep_ext"], name: "哑铃集中弯举 + 颈后臂屈伸超级组", muscle: "二头 + 三头极限泵感", sets: 4, reps: "弯举 12 次 + 臂屈伸 15 次", workSec: 60, restSec: 60, cue: "两个动作连续完成不休息，榨干手臂最后泵感" },
-              { id: "A1_s1", phase: "拉伸收尾", poses: ["stretch_chest_wall", "stretch_arm"], name: "胸大肌靠墙拉伸 + 手臂静态拉伸", muscle: "柔韧恢复", sets: 1, reps: "每侧 60 秒 × 3 轮", workSec: 330, restSec: 0, cue: "平稳呼吸降低心率，放松胸肩前侧与手臂肌群" }
+              { id: "A1_w1a", phase: "热身激活", pose: "warmup_upper", name: "肩袖绕环热身", muscle: "肩袖 / 胸肩预热", sets: 2, reps: "前后各 15 圈", workSec: 45, restSec: 30, cue: "充分润滑肩关节，避免后续卧推代偿" },
+              { id: "A1_w1b", phase: "热身激活", pose: "pushup", name: "瑜伽垫热身俯卧撑", muscle: "胸大肌 / 三头预热", sets: 2, reps: "15 次（不力竭）", workSec: 45, restSec: 30, cue: "激活胸肌募集感，控制呼吸" },
+              { id: "A1_c1", phase: "胸部主项", pose: "floor_db_press", name: "地面哑铃平板卧推（瑜伽垫上执行，一对）", muscle: "整体胸大肌 / 三头", sets: 6, reps: "8~12 次（可用单边 20~24kg）", workSec: 60, restSec: 100, cue: "仰卧瑜伽垫屈膝踩实，下落至大臂轻触地面即爆发推起（避免手肘重砸地板）" },
+              { id: "A1_c2", phase: "上胸强化", pose: "step_decline_pushup", name: "脚垫高俯卧撑（双脚踩在保加利亚蹲矮台上）", muscle: "上胸肌束（替代上斜卧推）", sets: 5, reps: "10~15 次（下落 3 秒慢离心）", workSec: 55, restSec: 85, cue: "利用矮台垫高双脚形成约 25°~35° 倾角，重点轰击上胸锁骨部" },
+              { id: "A1_c3", phase: "胸肌孤立", pose: "floor_db_fly", name: "地面哑铃飞鸟（瑜伽垫上执行）", muscle: "胸肌内侧 / 胸大肌拉伸", sets: 5, reps: "12~15 次", workSec: 55, restSec: 70, cue: "微屈肘打开双臂，大臂后侧轻触瑜伽垫即夹胸合拢，顶峰挤压 1 秒" },
+              { id: "A1_c4", phase: "胸肌耐力收尾", pose: "pushup", name: "瑜伽垫慢速宽距俯卧撑（3-1-1 离心控制）", muscle: "胸肌外沿 / 代谢压力", sets: 4, reps: "12~15 次", workSec: 55, restSec: 70, cue: "下落默数 3 秒榨干胸部糖原，保持核心绷紧不塌腰" },
+              { id: "A1_a1a", phase: "手臂二头", pose: "db_curl", name: "站姿哑铃交替弯举（一对）", muscle: "肱二头肌", sets: 3, reps: "10~12 次 / 侧", workSec: 50, restSec: 60, cue: "大臂贴紧躯干不晃腰，缓慢下放控制离心" },
+              { id: "A1_a1b", phase: "手臂二头", pose: "db_curl", name: "站姿哑铃锤式弯举（一对）", muscle: "肱肌 / 前臂", sets: 3, reps: "10~12 次 / 侧", workSec: 50, restSec: 60, cue: "掌心相对对握发力，增厚手臂外侧维度" },
+              { id: "A1_a2a", phase: "手臂三头", pose: "tricep_ext", name: "俯身哑铃臂屈伸", muscle: "肱三头肌外侧头", sets: 3, reps: "12~15 次", workSec: 50, restSec: 60, cue: "大臂固定平行地面，仅前臂向后伸直并顶峰夹紧" },
+              { id: "A1_a2b", phase: "手臂三头", pose: "diamond_pushup", name: "瑜伽垫钻石俯卧撑", muscle: "肱三头肌内侧与长头", sets: 3, reps: "10~15 次", workSec: 50, restSec: 60, cue: "双手拇指食指呈三角，大臂贴近体侧推起" },
+              { id: "A1_a3a", phase: "二头收尾", pose: "db_curl", name: "哑铃集中弯举（收尾泵感）", muscle: "肱二头肌肌峰", sets: 3, reps: "12 次 / 侧", workSec: 50, restSec: 55, cue: "顶峰旋转小指朝上充分挤压二头肌" },
+              { id: "A1_a3b", phase: "三头收尾", pose: "tricep_ext", name: "哑铃颈后臂屈伸（收尾泵感）", muscle: "肱三头肌长头", sets: 3, reps: "15 次", workSec: 50, restSec: 55, cue: "肘部尽量收紧朝向天花板，充分拉伸三头肌" },
+              { id: "A1_s1a", phase: "拉伸收尾", pose: "stretch_chest_wall", name: "胸大肌靠墙拉伸", muscle: "胸大肌 / 前束柔韧", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "手臂贴墙微转躯干，感受胸前充分拉开" },
+              { id: "A1_s1b", phase: "拉伸收尾", pose: "stretch_arm", name: "手臂二头/三头静态拉伸", muscle: "手臂柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "平稳呼吸降低心率，放松手臂肌群" }
             ]
           },
           2: {
             title: "Day 2 · 背 + 肩",
-            subtitle: "90分钟高容量 · 扶矮台单臂划船 + 高跪姿推举 + 练后燃脂有氧",
+            subtitle: "90分钟单动作流 · 扶矮台单臂划船 + 高跪姿推举 + 练后有氧",
             estMinutes: 90,
             exercises: [
-              { id: "A2_w1", phase: "热身激活", pose: "warmup_upper", name: "瑜伽垫猫式伸展 + 俯身 YTW 肩袖激活", muscle: "胸椎 / 肩袖肌群", sets: 3, reps: "每项 12 次", workSec: 60, restSec: 45, cue: "唤醒下斜方肌与菱形肌，避免斜方肌上束代偿" },
-              { id: "A2_b1", phase: "背部厚度", pose: "one_arm_row", name: "扶矮台单臂哑铃划船（单只最高 24kg）", muscle: "背阔肌 / 大圆肌", sets: 6, reps: "10~12 次 / 侧", workSec: 65, restSec: 90, cue: "一手撑在保加利亚蹲矮台（或前腿膝盖）保持背部平直，肘部向髋部方向拉起，顶峰停顿 1 秒" },
-              { id: "A2_b2", phase: "中背强化", pose: "bent_over_row", name: "俯身双臂哑铃划船（双手各持 1 只）", muscle: "中背部 / 斜方肌中下束", sets: 5, reps: "10~12 次", workSec: 55, restSec: 90, cue: "屈髋俯身约 45°，核心绷紧不圆腰，双肘向后上方拉紧" },
-              { id: "A2_b3", phase: "后链细节", pose: "superman", name: "瑜伽垫俯卧超人式夹背", muscle: "竖脊肌 / 菱形肌", sets: 4, reps: "15 次（顶峰停顿 1 秒）", workSec: 55, restSec: 60, cue: "俯卧于瑜伽垫上，双手双脚同时抬起并向后夹紧肩胛骨" },
-              { id: "A2_sh1", phase: "肩部推举", pose: "kneeling_press", name: "瑜伽垫高跪姿双哑铃推举（无靠背版）", muscle: "三角肌前束 / 中束 / 核心稳定", sets: 5, reps: "8~12 次", workSec: 55, restSec: 90, cue: "双膝跪于瑜伽垫上，臀腹收紧防止腰椎超伸（比站姿更难借力，完美替代坐姿推举）" },
-              { id: "A2_sh2", phase: "肩部宽度", poses: ["lateral_raise", "rear_delt_fly"], name: "站姿双哑铃侧平举 + 俯身反向飞鸟组合", muscle: "三角肌中束 / 后束", sets: 5, reps: "侧平举 12~15 次 + 后束 12 次", workSec: 65, restSec: 75, cue: "手肘微屈引领向上，控制下落速度，拒绝甩腰" },
-              { id: "A2_sh3", phase: "肩部精细雕刻", poses: ["front_raise", "rear_delt_fly"], name: "双哑铃前平举 + 俯身 W 字夹背组合", muscle: "前束 / 后束 / 体态改善", sets: 4, reps: "前平举 12 次 + W 字 15 次", workSec: 60, restSec: 75, cue: "控制节奏不借力甩腰，强化肩袖稳定" },
-              { id: "A2_c1", phase: "练后燃脂收尾", pose: "cardio", name: "练后低强度稳态有氧（原地快走 / 踏步 / 跳绳）", muscle: "脂肪氧化收尾", sets: 1, reps: "11 分钟连续稳态", workSec: 660, restSec: 60, cue: "力量消耗糖原后直接衔接低强度有氧，最大化燃脂效率" },
-              { id: "A2_s1", phase: "拉伸收尾", poses: ["stretch_lat", "stretch_shoulder"], name: "门框背阔肌拉伸 + 三角肌交叉拉伸", muscle: "背肩放松", sets: 1, reps: "每侧 60 秒 × 3 轮", workSec: 285, restSec: 0, cue: "拉长背阔肌与三角肌" }
+              { id: "A2_w1a", phase: "热身激活", pose: "warmup_upper", name: "瑜伽垫猫式胸椎伸展", muscle: "胸椎灵活性", sets: 2, reps: "12 次慢速呼吸", workSec: 45, restSec: 30, cue: "呼气拱背、吸气塌腰，松解胸椎僵硬" },
+              { id: "A2_w1b", phase: "热身激活", pose: "warmup_upper", name: "俯身 YTW 肩袖激活", muscle: "下斜方肌 / 肩袖", sets: 2, reps: "12 次", workSec: 45, restSec: 30, cue: "唤醒菱形肌与肩袖肌群，避免斜方肌上束代偿" },
+              { id: "A2_b1", phase: "背部厚度", pose: "one_arm_row", name: "扶矮台单臂哑铃划船（单只最高 24kg）", muscle: "背阔肌 / 大圆肌", sets: 6, reps: "10~12 次 / 侧", workSec: 65, restSec: 85, cue: "一手撑在保加利亚蹲矮台保持背部平直，肘部向髋部方向拉起，顶峰停顿 1 秒" },
+              { id: "A2_b2", phase: "中背强化", pose: "bent_over_row", name: "俯身双臂哑铃划船（双手各持 1 只）", muscle: "中背部 / 斜方肌中下束", sets: 5, reps: "10~12 次", workSec: 55, restSec: 85, cue: "屈髋俯身约 45°，核心绷紧不圆腰，双肘向后上方拉紧" },
+              { id: "A2_b3", phase: "后链细节", pose: "superman", name: "瑜伽垫俯卧超人式夹背", muscle: "竖脊肌 / 菱形肌", sets: 4, reps: "15 次（顶峰停顿 1 秒）", workSec: 50, restSec: 55, cue: "俯卧于瑜伽垫上，双手双脚同时抬起并向后夹紧肩胛骨" },
+              { id: "A2_sh1", phase: "肩部推举", pose: "kneeling_press", name: "瑜伽垫高跪姿双哑铃推举（无靠背版）", muscle: "三角肌前束 / 中束 / 核心稳定", sets: 5, reps: "8~12 次", workSec: 55, restSec: 85, cue: "双膝跪于瑜伽垫上，臀腹收紧防止腰椎超伸" },
+              { id: "A2_sh2a", phase: "肩部宽度", pose: "lateral_raise", name: "站姿双哑铃侧平举", muscle: "三角肌中束", sets: 4, reps: "12~15 次", workSec: 50, restSec: 60, cue: "手肘微屈引领向上至肩平，控制下落速度，拒绝甩腰" },
+              { id: "A2_sh2b", phase: "后束雕刻", pose: "rear_delt_fly", name: "俯身双哑铃反向飞鸟", muscle: "三角肌后束", sets: 4, reps: "12~15 次", workSec: 50, restSec: 60, cue: "屈髋俯身，双臂向斜后方展开，专注后束发力" },
+              { id: "A2_sh3a", phase: "前束雕刻", pose: "front_raise", name: "站姿双哑铃前平举", muscle: "三角肌前束", sets: 3, reps: "12 次", workSec: 45, restSec: 55, cue: "双臂交替或同时前平举至与肩同高，不借力后仰" },
+              { id: "A2_sh3b", phase: "体态强化", pose: "rear_delt_fly", name: "俯身 W 字夹背", muscle: "肩袖外旋 / 中下斜方肌", sets: 3, reps: "15 次", workSec: 45, restSec: 55, cue: "屈肘呈 W 字向后上方夹紧肩胛骨，改善圆肩驼背" },
+              { id: "A2_c1", phase: "练后燃脂收尾", pose: "cardio", name: "练后低强度稳态有氧（原地快走 / 踏步 / 跳绳）", muscle: "脂肪氧化收尾", sets: 1, reps: "10 分钟连续稳态", workSec: 600, restSec: 45, cue: "力量消耗糖原后直接衔接低强度有氧，最大化燃脂效率" },
+              { id: "A2_s1a", phase: "拉伸收尾", pose: "stretch_lat", name: "门框背阔肌拉伸", muscle: "背阔肌柔韧", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "双手抓门框髋部向后推，充分拉长背阔肌" },
+              { id: "A2_s1b", phase: "拉伸收尾", pose: "stretch_shoulder", name: "三角肌交叉拉伸", muscle: "肩部柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "一臂横过胸前，另一手轻压肘部拉伸三角肌" }
             ]
           },
           3: {
             title: "Day 3 · 下肢 + 腹部",
-            subtitle: "90分钟高容量 · 双哑铃 48kg 深蹲硬拉 + 矮台保加利亚蹲 + 垫上核心",
+            subtitle: "90分钟单动作流 · 双哑铃 48kg 深蹲硬拉 + 保加利亚蹲 + 独立核心",
             estMinutes: 90,
             exercises: [
-              { id: "A3_w1", phase: "热身激活", pose: "warmup_lower", name: "髋关节绕环 + 瑜伽垫臀桥 + 高抬腿热身", muscle: "髋膝踝与臀腿唤醒", sets: 3, reps: "臀桥 15 次 + 高抬腿 40 秒", workSec: 60, restSec: 45, cue: "充分激活臀大肌与股四头肌，预防膝关节代偿" },
-              { id: "A3_l1", phase: "下肢主项", pose: "double_db_squat", name: "双哑铃深蹲（双手各持 1 只，总重最高 48kg）", muscle: "股四头肌 / 臀大肌 / 核心", sets: 6, reps: "12~15 次", workSec: 65, restSec: 105, cue: "双手自然垂于体侧握紧一对 24kg 哑铃，下蹲至大腿平行地面，脊柱保持中立" },
-              { id: "A3_l2", phase: "后链主项", pose: "db_rdl", name: "双哑铃罗马尼亚硬拉（RDL，总重最高 48kg）", muscle: "腘绳肌 / 臀大肌", sets: 5, reps: "10~12 次", workSec: 60, restSec: 90, cue: "屈髋向后推臀，一对哑铃贴紧腿前下放至小腿中段，感受大腿后侧强烈拉伸" },
-              { id: "A3_l3", phase: "单侧燃脂王", pose: "bulgarian_squat", name: "双哑铃保加利亚分腿蹲（后脚搭在矮台上）", muscle: "单侧臀腿 / 平衡 / 高心肺消耗", sets: 5, reps: "10~12 次 / 侧", workSec: 75, restSec: 90, cue: "后脚背搭在专用矮台上，躯干微前倾重心落在前脚跟，榨干单侧臀腿" },
-              { id: "A3_l4", phase: "臀腿孤立", pose: "single_glute_bridge", name: "瑜伽垫单腿臀桥（可加哑铃负重）", muscle: "臀大肌 / 腘绳肌", sets: 4, reps: "15 次 / 侧", workSec: 60, restSec: 60, cue: "顶峰夹紧臀部停顿 1~2 秒，下放不彻底落地" },
-              { id: "A3_c1", phase: "腹部雕刻", pose: "core_crunch", name: "瑜伽垫负重卷腹 / 仰卧举腿", muscle: "腹直肌上下部", sets: 5, reps: "15~20 次", workSec: 55, restSec: 60, cue: "下背部始终紧贴瑜伽垫，呼气发力卷起" },
-              { id: "A3_c2", phase: "深层核心", pose: "plank_core", name: "瑜伽垫平板支撑 / 死虫式", muscle: "腹横肌深层稳定", sets: 5, reps: "60 秒静态保持", workSec: 60, restSec: 60, cue: "骨盆微后倾收紧腹部，均匀呼吸不憋气" },
-              { id: "A3_c3", phase: "侧腹耐力", pose: "plank_core", name: "瑜伽垫侧平板支撑 / 俄罗斯转体", muscle: "腹内外斜肌", sets: 4, reps: "45~55 秒持续控制", workSec: 55, restSec: 60, cue: "保持骨盆稳定不塌腰，强化腰线紧致度" },
-              { id: "A3_s1", phase: "拉伸收尾", poses: ["stretch_quad", "stretch_hip_glute"], name: "股四头肌 + 臀肌 + 髂腰肌静态拉伸", muscle: "下肢柔韧恢复", sets: 1, reps: "每侧 60 秒 × 3 轮", workSec: 360, restSec: 0, cue: "缓解下肢紧张，促进血液回流" }
+              { id: "A3_w1a", phase: "热身激活", pose: "warmup_lower", name: "髋关节绕环 + 瑜伽垫热身臀桥", muscle: "髋膝踝与臀部唤醒", sets: 2, reps: "臀桥 15 次", workSec: 45, restSec: 30, cue: "充分激活臀大肌，预防膝关节代偿" },
+              { id: "A3_w1b", phase: "热身激活", pose: "cardio", name: "原地高抬腿动态热身", muscle: "下肢体温提升", sets: 2, reps: "40 秒", workSec: 40, restSec: 30, cue: "提升心率，润滑膝踝关节" },
+              { id: "A3_l1", phase: "下肢主项", pose: "double_db_squat", name: "双哑铃深蹲（双手各持 1 只，总重最高 48kg）", muscle: "股四头肌 / 臀大肌 / 核心", sets: 6, reps: "12~15 次", workSec: 65, restSec: 100, cue: "双手自然垂于体侧握紧一对 24kg 哑铃，下蹲至大腿平行地面" },
+              { id: "A3_l2", phase: "后链主项", pose: "db_rdl", name: "双哑铃罗马尼亚硬拉（RDL，总重最高 48kg）", muscle: "腘绳肌 / 臀大肌", sets: 5, reps: "10~12 次", workSec: 60, restSec: 85, cue: "屈髋向后推臀，一对哑铃贴紧腿前下放至小腿中段" },
+              { id: "A3_l3", phase: "单侧燃脂王", pose: "bulgarian_squat", name: "双哑铃保加利亚分腿蹲（后脚搭在矮台上）", muscle: "单侧臀腿 / 平衡 / 高心肺消耗", sets: 5, reps: "10~12 次 / 侧", workSec: 75, restSec: 85, cue: "后脚背搭在专用矮台上，躯干微前倾重心落在前脚跟" },
+              { id: "A3_l4", phase: "臀腿孤立", pose: "single_glute_bridge", name: "瑜伽垫单腿臀桥（可加哑铃负重）", muscle: "臀大肌 / 腘绳肌", sets: 4, reps: "15 次 / 侧", workSec: 60, restSec: 55, cue: "顶峰夹紧臀部停顿 1~2 秒，下放不彻底落地" },
+              { id: "A3_c1a", phase: "腹部雕刻", pose: "core_crunch", name: "瑜伽垫负重卷腹", muscle: "腹直肌上部", sets: 3, reps: "15~20 次", workSec: 50, restSec: 50, cue: "下背部始终紧贴瑜伽垫，呼气发力卷起" },
+              { id: "A3_c1b", phase: "腹部雕刻", pose: "core_crunch", name: "瑜伽垫仰卧举腿", muscle: "腹直肌下部", sets: 3, reps: "15 次", workSec: 50, restSec: 50, cue: "双腿并拢控制下放速度，下腰不离垫" },
+              { id: "A3_c2a", phase: "深层核心", pose: "plank_core", name: "瑜伽垫平板支撑", muscle: "腹横肌深层稳定", sets: 3, reps: "55 秒静态保持", workSec: 55, restSec: 50, cue: "骨盆微后倾收紧腹部，均匀呼吸不憋气" },
+              { id: "A3_c2b", phase: "核心抗旋", pose: "plank_core", name: "瑜伽垫死虫式核心控制", muscle: "深层核心协调", sets: 3, reps: "12 次 / 侧", workSec: 50, restSec: 50, cue: "对侧手脚缓慢下放，核心死死锁住下背部" },
+              { id: "A3_c3a", phase: "侧腹耐力", pose: "plank_core", name: "瑜伽垫侧平板支撑", muscle: "腹内外斜肌", sets: 2, reps: "45 秒 / 侧", workSec: 50, restSec: 45, cue: "保持骨盆稳定不塌腰" },
+              { id: "A3_c3b", phase: "侧腹雕刻", pose: "plank_core", name: "瑜伽垫俄罗斯转体", muscle: "腹斜肌", sets: 2, reps: "20 次 / 侧", workSec: 50, restSec: 45, cue: "双肩随躯干转动，控制节奏不甩腰" },
+              { id: "A3_s1a", phase: "拉伸收尾", pose: "stretch_quad", name: "股四头肌站姿拉伸", muscle: "大腿前侧柔韧", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "单手扶墙拉住脚踝向臀部靠拢，保持膝盖并拢" },
+              { id: "A3_s1b", phase: "拉伸收尾", pose: "stretch_hip_glute", name: "臀肌与髂腰肌静态拉伸", muscle: "髋部与臀肌恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "弓步跪姿重心前移，充分拉伸髋屈肌" }
             ]
           },
           4: {
@@ -948,63 +962,79 @@
       B: {
         name: "B版：女朋友家 (双3kg哑铃+自重)",
         shortTag: "B版 · 女朋友家",
-        desc: "充分利用您的 4 年自重训练功底：采用 3~4 秒慢离心、底部停顿与高阶自重变式，已按 1.5 小时（90 分钟）高容量减脂标准编排。",
+        desc: "充分利用您的 4 年自重训练功底：所有组合训练已拆分为独立单动作卡片，配合 3~4 秒慢离心与 3kg 哑铃高密度雕刻，总时长约 1.5 小时。",
         days: {
           1: {
             title: "Day 1 · 胸 + 手臂",
-            subtitle: "90分钟高容量 · 慢离心俯卧撑 + 3kg 机械递减 + 练后燃脂",
+            subtitle: "90分钟单动作流 · 慢离心俯卧撑 + 3kg 飞鸟 + 独立手臂泵感",
             estMinutes: 90,
             exercises: [
-              { id: "B1_w1", phase: "热身激活", poses: ["warmup_upper", "pushup"], name: "肩胛激活 + 开合跳 + 标准俯卧撑热身", muscle: "全身升温 / 胸肩预热", sets: 3, reps: "开合跳 40 秒 + 俯卧撑 12 次", workSec: 60, restSec: 45, cue: "快速提升体温，润滑肩肘腕关节" },
+              { id: "B1_w1a", phase: "热身激活", pose: "warmup_upper", name: "肩胛激活 + 开合跳热身", muscle: "全身升温 / 肩袖预热", sets: 2, reps: "开合跳 40 秒", workSec: 45, restSec: 30, cue: "快速提升体温，润滑肩肘腕关节" },
+              { id: "B1_w1b", phase: "热身激活", pose: "pushup", name: "标准俯卧撑热身", muscle: "胸肩预热", sets: 2, reps: "12 次（不力竭）", workSec: 45, restSec: 30, cue: "建立胸部发力感知" },
               { id: "B1_c1", phase: "胸部主项", pose: "pushup", name: "慢速标准俯卧撑（3-1-1 节奏控制）", muscle: "整体胸大肌", sets: 6, reps: "12~18 次", workSec: 60, restSec: 75, cue: "下落默数 3 秒，胸部贴近地面停顿 1 秒，爆发力推起" },
-              { id: "B1_c2", phase: "胸肌多角度", pose: "step_decline_pushup", name: "垫高脚俯卧撑（脚搭床沿/矮凳）或 宽距俯卧撑", muscle: "上胸肌束 / 胸肌外沿", sets: 5, reps: "12~15 次", workSec: 55, restSec: 75, cue: "利用床沿或稳固矮凳垫高双脚，保持核心绷紧不塌腰" },
-              { id: "B1_c3", phase: "机械递减组", poses: ["pushup", "floor_db_fly"], name: "俯卧撑至力竭前1次 + 立刻仰卧 3kg 哑铃飞鸟夹胸", muscle: "胸大肌极限代谢泵感", sets: 5, reps: "俯卧撑 RIR 1 + 3kg 飞鸟 20 次", workSec: 70, restSec: 75, cue: "俯卧撑做不动后立刻仰卧拿起一对 3kg 哑铃慢速夹胸，榨干胸肌" },
-              { id: "B1_a1", phase: "手臂三头", pose: "diamond_pushup", name: "钻石俯卧撑（双手拇指食指呈三角）", muscle: "肱三头肌主导", sets: 5, reps: "10~15 次", workSec: 55, restSec: 75, cue: "大臂贴近身体两侧，专注三头肌发力" },
-              { id: "B1_a2", phase: "手臂高频泵感", poses: ["db_curl", "tricep_ext"], name: "一对 3kg 哑铃高频交替弯举 + 颈后臂屈伸", muscle: "肱二头肌 + 肱三头肌", sets: 5, reps: "弯举 25 次 + 臂屈伸 20 次", workSec: 65, restSec: 60, cue: "轻重量靠高次数与顶峰挤压制造强烈酸胀泵感" },
-              { id: "B1_a3", phase: "二头三头持续张力", poses: ["db_curl", "diamond_pushup"], name: "3kg 哑铃 21响礼炮弯举 + 窄距俯卧撑", muscle: "手臂耐力极限雕刻", sets: 4, reps: "21次分段弯举 + 窄距力竭前2次", workSec: 65, restSec: 60, cue: "保持肌肉全程持续充血" },
-              { id: "B1_c4", phase: "练后燃脂收尾", pose: "cardio", name: "室内低冲击燃脂有氧（高抬腿 / 原地踏步）", muscle: "热量缺口强化", sets: 1, reps: "11 分钟稳态收尾", workSec: 660, restSec: 60, cue: "保持微汗平稳呼吸" },
-              { id: "B1_s1", phase: "拉伸收尾", poses: ["stretch_chest_wall", "stretch_arm"], name: "胸大肌门框拉伸 + 手臂二头/三头拉伸", muscle: "柔韧恢复", sets: 1, reps: "每侧 60 秒 × 3 轮", workSec: 325, restSec: 0, cue: "放松紧绷的胸前肌群与手臂肌群" }
+              { id: "B1_c2a", phase: "上胸强化", pose: "step_decline_pushup", name: "垫高脚俯卧撑（脚搭床沿或矮凳）", muscle: "上胸肌束", sets: 3, reps: "12~15 次", workSec: 50, restSec: 65, cue: "利用床沿或稳固矮凳垫高双脚，保持核心绷紧不塌腰" },
+              { id: "B1_c2b", phase: "胸肌外沿", pose: "pushup", name: "宽距俯卧撑", muscle: "胸大肌外沿", sets: 3, reps: "12~15 次", workSec: 50, restSec: 65, cue: "双手略宽于肩，下落充分拉伸胸肌外沿" },
+              { id: "B1_c3a", phase: "力竭前刺激", pose: "pushup", name: "自重俯卧撑（做到力竭前 1 次）", muscle: "胸大肌机械张力", sets: 3, reps: "RIR 1", workSec: 50, restSec: 45, cue: "榨干胸部肌力，为随后的孤立飞鸟做铺垫" },
+              { id: "B1_c3b", phase: "胸肌孤立", pose: "floor_db_fly", name: "仰卧 3kg 哑铃飞鸟夹胸", muscle: "胸大肌内侧与代谢泵感", sets: 4, reps: "20 次", workSec: 55, restSec: 55, cue: "轻重量慢速夹胸，顶峰挤压 1~2 秒制造强烈泵感" },
+              { id: "B1_a1", phase: "手臂三头", pose: "diamond_pushup", name: "钻石俯卧撑（双手拇指食指呈三角）", muscle: "肱三头肌主导", sets: 5, reps: "10~15 次", workSec: 55, restSec: 70, cue: "大臂贴近身体两侧，专注三头肌发力" },
+              { id: "B1_a2a", phase: "手臂二头", pose: "db_curl", name: "一对 3kg 哑铃高频交替弯举", muscle: "肱二头肌", sets: 4, reps: "25 次", workSec: 55, restSec: 45, cue: "轻重量靠高次数与顶峰挤压制造强烈酸胀泵感" },
+              { id: "B1_a2b", phase: "手臂三头", pose: "tricep_ext", name: "一对 3kg 哑铃颈后臂屈伸", muscle: "肱三头肌", sets: 4, reps: "20 次", workSec: 50, restSec: 45, cue: "肘部收紧不外撇，充分伸展三头肌" },
+              { id: "B1_a3a", phase: "二头耐力", pose: "db_curl", name: "3kg 哑铃 21 响礼炮弯举", muscle: "肱二头肌极限充血", sets: 3, reps: "7下半程+7上半程+7全程", workSec: 55, restSec: 50, cue: "保持肌肉全程持续张力" },
+              { id: "B1_a3b", phase: "三头收尾", pose: "diamond_pushup", name: "窄距俯卧撑收尾", muscle: "肱三头肌收尾", sets: 3, reps: "力竭前 2 次", workSec: 50, restSec: 50, cue: "压榨手臂最后残余力量" },
+              { id: "B1_c4", phase: "练后燃脂收尾", pose: "cardio", name: "室内低冲击燃脂有氧（高抬腿 / 原地踏步）", muscle: "热量缺口强化", sets: 1, reps: "10 分钟稳态收尾", workSec: 600, restSec: 45, cue: "保持微汗平稳呼吸" },
+              { id: "B1_s1a", phase: "拉伸收尾", pose: "stretch_chest_wall", name: "胸大肌门框拉伸", muscle: "胸部柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "放松紧绷的胸前肌群" },
+              { id: "B1_s1b", phase: "拉伸收尾", pose: "stretch_arm", name: "手臂二头/三头静态拉伸", muscle: "手臂柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "放松二头与三头肌群" }
             ]
           },
           2: {
             title: "Day 2 · 背 + 肩",
-            subtitle: "90分钟高容量 · 等长夹背 + 倒V派克推举 + 3kg 中后束 + 练后燃脂",
+            subtitle: "90分钟单动作流 · 等长夹背 + 倒V派克推举 + 3kg 中后束独立雕刻",
             estMinutes: 90,
             exercises: [
-              { id: "B2_w1", phase: "热身激活", pose: "warmup_upper", name: "胸椎伸展 + 俯身 YTW + 肩袖绕环", muscle: "肩袖 / 上背激活", sets: 3, reps: "每项 12 次", workSec: 60, restSec: 45, cue: "唤醒肩胛骨周围稳定肌群" },
+              { id: "B2_w1a", phase: "热身激活", pose: "warmup_upper", name: "胸椎伸展 + 肩袖绕环", muscle: "胸椎 / 肩袖预热", sets: 2, reps: "12 次", workSec: 45, restSec: 30, cue: "活动胸椎与肩关节囊" },
+              { id: "B2_w1b", phase: "热身激活", pose: "warmup_upper", name: "俯身 YTW 肩袖激活", muscle: "上背稳定肌群", sets: 2, reps: "12 次", workSec: 45, restSec: 30, cue: "唤醒肩胛骨周围稳定肌群" },
               { id: "B2_b1", phase: "背部厚度", pose: "bent_over_row", name: "3kg 哑铃俯身等长划船（顶峰夹背停顿 2 秒）", muscle: "背阔肌 / 菱形肌", sets: 6, reps: "18~20 次（每下顶峰夹紧 2 秒）", workSec: 65, restSec: 60, cue: "轻重量下靠极致的顶峰等长收缩建立背部神经募集" },
-              { id: "B2_b2", phase: "后链控制", pose: "superman", name: "俯卧超人式划船 / 鸟狗式核心控制", muscle: "下背 / 竖脊肌 / 抗旋稳定", sets: 5, reps: "15 次 / 侧", workSec: 55, restSec: 60, cue: "手脚向远端延伸而非盲目仰头，动作缓慢受控" },
-              { id: "B2_b3", phase: "后束雕刻", pose: "rear_delt_fly", name: "一对 3kg 哑铃俯身“W”字 + “T”字后束提拉", muscle: "三角肌后束 / 中下斜方肌", sets: 5, reps: "20 次", workSec: 55, restSec: 60, cue: "3kg 哑铃正是雕刻后束与改善体态的黄金重量" },
+              { id: "B2_b2a", phase: "后链控制", pose: "superman", name: "俯卧超人式划船", muscle: "下背 / 竖脊肌", sets: 3, reps: "15 次", workSec: 50, restSec: 50, cue: "手脚向远端延伸而非盲目仰头，动作缓慢受控" },
+              { id: "B2_b2b", phase: "后链稳定", pose: "superman", name: "瑜伽垫鸟狗式核心控制", muscle: "核心抗旋 / 下背稳定", sets: 3, reps: "15 次 / 侧", workSec: 50, restSec: 50, cue: "四足跪姿对侧手脚伸直，躯干保持绝对平稳" },
+              { id: "B2_b3", phase: "后束雕刻", pose: "rear_delt_fly", name: "一对 3kg 哑铃俯身 W 字提拉", muscle: "三角肌后束 / 中下斜方肌", sets: 5, reps: "20 次", workSec: 55, restSec: 55, cue: "3kg 哑铃正是雕刻后束与改善体态的黄金重量" },
               { id: "B2_sh1", phase: "肩部推举", pose: "pike_pushup", name: "派克俯卧撑（Pike Push-up，臀部抬高倒 V 型）", muscle: "三角肌前束 / 中束（自重推举）", sets: 6, reps: "8~15 次", workSec: 55, restSec: 75, cue: "头顶朝双手前方触地（形成三角轨迹），推起时顶峰耸肩发力" },
-              { id: "B2_sh2", phase: "中束灼烧", poses: ["lateral_raise", "front_raise"], name: "一对 3kg 哑铃高次数侧平举 + 前平举组合", muscle: "三角肌中束 / 前束", sets: 6, reps: "侧平举 22 次 + 前平举 12 次", workSec: 65, restSec: 60, cue: "组间严格控制，保持持续张力不彻底放下手臂" },
-              { id: "B2_c1", phase: "练后燃脂收尾", pose: "cardio", name: "室内低冲击燃脂有氧（快走 / 踏步）", muscle: "热量消耗收尾", sets: 1, reps: "21 分钟稳态有氧", workSec: 1260, restSec: 60, cue: "保持微喘不扰民节奏" },
-              { id: "B2_s1", phase: "拉伸收尾", poses: ["stretch_lat", "stretch_shoulder"], name: "猫式背阔拉伸 + 三角肌交叉拉伸", muscle: "背肩放松", sets: 1, reps: "每侧 60 秒 × 3 轮", workSec: 325, restSec: 0, cue: "缓解肩颈紧张" }
+              { id: "B2_sh2a", phase: "中束灼烧", pose: "lateral_raise", name: "一对 3kg 哑铃高次数侧平举", muscle: "三角肌中束", sets: 5, reps: "22 次", workSec: 55, restSec: 45, cue: "组间严格控制，保持持续张力不彻底放下手臂" },
+              { id: "B2_sh2b", phase: "前束强化", pose: "front_raise", name: "一对 3kg 哑铃高次数前平举", muscle: "三角肌前束", sets: 4, reps: "15 次", workSec: 45, restSec: 45, cue: "控制下放速度，不晃腰借力" },
+              { id: "B2_c1", phase: "练后燃脂收尾", pose: "cardio", name: "室内低冲击燃脂有氧（快走 / 踏步）", muscle: "热量消耗收尾", sets: 1, reps: "18 分钟稳态有氧", workSec: 1080, restSec: 45, cue: "保持微喘不扰民节奏" },
+              { id: "B2_s1a", phase: "拉伸收尾", pose: "stretch_lat", name: "猫式背阔拉伸", muscle: "背阔肌放松", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "双手前伸臀部坐向脚跟，拉长背阔肌" },
+              { id: "B2_s1b", phase: "拉伸收尾", pose: "stretch_shoulder", name: "三角肌交叉拉伸", muscle: "肩颈放松", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "缓解肩颈紧张" }
             ]
           },
           3: {
             title: "Day 3 · 下肢 + 腹部",
-            subtitle: "90分钟高容量 · 1.5次自重深蹲 + 单腿臀桥 + 静音箭步蹲 + 垫上核心",
+            subtitle: "90分钟单动作流 · 1.5次自重深蹲 + 单腿臀桥 + 独立核心雕刻",
             estMinutes: 90,
             exercises: [
-              { id: "B3_w1", phase: "热身激活", poses: ["warmup_lower", "bw_squat"], name: "动态弓步转体 + 自重深蹲 + 双腿臀桥", muscle: "髋膝踝与臀腿唤醒", sets: 3, reps: "每项 12~15 次", workSec: 60, restSec: 45, cue: "充分打开髋屈肌，建立臀部发力感" },
-              { id: "B3_l1", phase: "下肢主项", pose: "bw_squat", name: "自重 1.5 次深蹲（蹲到底→起一半→再蹲到底→站起算1次）", muscle: "股四头肌 / 臀大肌", sets: 6, reps: "12~15 次", workSec: 65, restSec: 90, cue: "大幅延长底部高张力时间，4年自重基础也能练出强烈灼烧感" },
-              { id: "B3_l2", phase: "单侧臀部", pose: "single_glute_bridge", name: "单腿臀桥（顶峰夹紧停顿 2 秒）", muscle: "单侧臀大肌 / 腘绳肌", sets: 6, reps: "15 次 / 侧", workSec: 65, restSec: 60, cue: "骨盆保持水平不倾斜，靠臀大肌发力顶起髋部" },
-              { id: "B3_l3", phase: "单侧腿臀", pose: "lunge", name: "慢速反向箭步蹲 + 提膝（静音不扰民版）", muscle: "单侧臀腿 / 核心平衡 / 心肺", sets: 5, reps: "12~15 次 / 侧", workSec: 65, restSec: 90, cue: "向后迈步下蹲 2 秒，前腿蹬起顺势提膝，对楼层隔音完全友好" },
-              { id: "B3_l4", phase: "股四等长耐力", pose: "bw_squat", name: "靠墙静蹲（大腿平行地面）", muscle: "股四头肌耐力 / 膝盖稳定", sets: 4, reps: "60 秒静态保持", workSec: 60, restSec: 60, cue: "完全静音不扰民，榨干大腿前侧剩余糖原" },
-              { id: "B3_c1", phase: "腹部雕刻", pose: "core_crunch", name: "仰卧举腿卷腹 / 自行车卷腹", muscle: "腹直肌 / 腹内外斜肌", sets: 5, reps: "15~20 次 / 侧", workSec: 55, restSec: 60, cue: "转体时用对侧肩部去靠近膝盖，而非用手掰脖子" },
-              { id: "B3_c2", phase: "核心抗旋", pose: "plank_core", name: "动态高低平板支撑 或 抱 3kg 哑铃俄罗斯转体", muscle: "核心综合稳定", sets: 5, reps: "55 秒持续控制", workSec: 55, restSec: 60, cue: "腹部持续收紧，控制节奏不甩动" },
-              { id: "B3_c3", phase: "深层核心收尾", pose: "plank_core", name: "平板支撑静态保持 + 死虫式交替", muscle: "腹横肌深层收紧", sets: 5, reps: "50 秒持续控制", workSec: 50, restSec: 55, cue: "保持均匀腹式呼吸，不塌腰" },
-              { id: "B3_s1", phase: "拉伸收尾", poses: ["stretch_quad", "stretch_hip_glute"], name: "股四头肌 + 臀肌 + 髂腰肌静态拉伸", muscle: "下肢柔韧恢复", sets: 1, reps: "每侧 60 秒 × 4 轮", workSec: 480, restSec: 0, cue: "放松下肢肌群" }
+              { id: "B3_w1a", phase: "热身激活", pose: "warmup_lower", name: "动态弓步转体 + 双腿臀桥", muscle: "髋膝踝与臀部唤醒", sets: 2, reps: "每项 12 次", workSec: 45, restSec: 30, cue: "充分打开髋屈肌，建立臀部发力感" },
+              { id: "B3_w1b", phase: "热身激活", pose: "bw_squat", name: "自重深蹲热身", muscle: "股四头肌预热", sets: 2, reps: "15 次", workSec: 45, restSec: 30, cue: "平稳下蹲润滑膝踝关节" },
+              { id: "B3_l1", phase: "下肢主项", pose: "bw_squat", name: "自重 1.5 次深蹲（蹲到底→起一半→再蹲到底→站起）", muscle: "股四头肌 / 臀大肌", sets: 6, reps: "12~15 次", workSec: 65, restSec: 85, cue: "大幅延长底部高张力时间，4年自重基础也能练出强烈灼烧感" },
+              { id: "B3_l2", phase: "单侧臀部", pose: "single_glute_bridge", name: "单腿臀桥（顶峰夹紧停顿 2 秒）", muscle: "单侧臀大肌 / 腘绳肌", sets: 6, reps: "15 次 / 侧", workSec: 65, restSec: 55, cue: "骨盆保持水平不倾斜，靠臀大肌发力顶起髋部" },
+              { id: "B3_l3", phase: "单侧腿臀", pose: "lunge", name: "慢速反向箭步蹲 + 提膝（静音不扰民版）", muscle: "单侧臀腿 / 核心平衡", sets: 5, reps: "12~15 次 / 侧", workSec: 65, restSec: 80, cue: "向后迈步下蹲 2 秒，前腿蹬起顺势提膝，对楼层隔音完全友好" },
+              { id: "B3_l4", phase: "股四等长耐力", pose: "bw_squat", name: "靠墙静蹲（大腿平行地面）", muscle: "股四头肌耐力 / 膝盖稳定", sets: 4, reps: "60 秒静态保持", workSec: 60, restSec: 55, cue: "完全静音不扰民，榨干大腿前侧剩余糖原" },
+              { id: "B3_c1a", phase: "腹部雕刻", pose: "core_crunch", name: "仰卧举腿卷腹", muscle: "腹直肌上下部", sets: 3, reps: "15~20 次", workSec: 50, restSec: 45, cue: "下背部贴实垫面，呼气卷腹发力" },
+              { id: "B3_c1b", phase: "腹部雕刻", pose: "core_crunch", name: "自行车卷腹", muscle: "腹内外斜肌", sets: 3, reps: "15~20 次 / 侧", workSec: 50, restSec: 45, cue: "转体时用对侧肩部去靠近膝盖，而非用手掰脖子" },
+              { id: "B3_c2a", phase: "核心抗旋", pose: "plank_core", name: "动态高低平板支撑", muscle: "核心综合稳定", sets: 3, reps: "45 秒持续控制", workSec: 45, restSec: 45, cue: "直臂与屈肘交替支撑，骨盆保持稳定不左右晃动" },
+              { id: "B3_c2b", phase: "侧腹雕刻", pose: "plank_core", name: "抱 3kg 哑铃俄罗斯转体", muscle: "腹斜肌", sets: 3, reps: "20 次 / 侧", workSec: 45, restSec: 45, cue: "腹部持续收紧，控制节奏不甩动" },
+              { id: "B3_c3a", phase: "深层核心", pose: "plank_core", name: "平板支撑静态保持", muscle: "腹横肌深层收紧", sets: 3, reps: "50 秒静态", workSec: 50, restSec: 45, cue: "保持均匀腹式呼吸，不塌腰" },
+              { id: "B3_c3b", phase: "深层核心", pose: "plank_core", name: "瑜伽垫死虫式交替", muscle: "核心协调稳定", sets: 3, reps: "12 次 / 侧", workSec: 50, restSec: 45, cue: "对侧手脚缓慢下放，腰部紧贴垫面" },
+              { id: "B3_s1a", phase: "拉伸收尾", pose: "stretch_quad", name: "股四头肌站姿拉伸", muscle: "大腿前侧柔韧", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "放松紧绷的大腿前侧" },
+              { id: "B3_s1b", phase: "拉伸收尾", pose: "stretch_hip_glute", name: "臀肌与髂腰肌静态拉伸", muscle: "下肢柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "放松臀部与髋屈肌群" }
             ]
           },
           4: {
             title: "Day 4 · 有氧休息",
-            subtitle: "90分钟稳态燃脂 · 70分钟有氧 + 热身与全身肩颈放松",
+            subtitle: "90分钟稳态燃脂 · 70分钟有氧 + 热身与独立拉伸恢复",
             estMinutes: 90,
             exercises: [
               { id: "B4_w1", phase: "热身激活", pose: "warmup_lower", name: "动态关节激活 + 原地踏步热身", muscle: "心肺预热 / 关节润滑", sets: 1, reps: "5 分钟循序渐进升温", workSec: 300, restSec: 60, cue: "慢慢进入稳态燃脂心率" },
               { id: "B4_c1", phase: "稳态燃脂有氧", pose: "cardio", name: "户外快走 / 慢跑 或 室内低冲击有氧跟练", muscle: "脂肪消耗 / 心肺恢复", sets: 1, reps: "70 分钟连续计时（60%~70% 最大心率）", workSec: 4200, restSec: 120, cue: "保持呼吸平稳微汗节奏，大幅扩大热量缺口" },
-              { id: "B4_s1", phase: "全身拉伸", poses: ["stretch_fullbody", "stretch_shoulder"], name: "全身静态拉伸与肩颈放松", muscle: "全面恢复", sets: 1, reps: "12 分钟深度拉伸放松", workSec: 720, restSec: 0, cue: "为下一轮 Day 1 循环蓄力" }
+              { id: "B4_s1a", phase: "全身拉伸", pose: "stretch_fullbody", name: "瑜伽垫全身静态拉伸与腹式呼吸", muscle: "全身柔韧恢复", sets: 1, reps: "8 分钟全身拉伸", workSec: 480, restSec: 15, cue: "深度腹式呼吸激活副交感神经" },
+              { id: "B4_s1b", phase: "肩颈放松", pose: "stretch_shoulder", name: "肩颈与三角肌静态放松", muscle: "肩颈恢复", sets: 1, reps: "4 分钟肩颈拉伸", workSec: 240, restSec: 0, cue: "为下一轮 Day 1 循环蓄力" }
             ]
           }
         }
