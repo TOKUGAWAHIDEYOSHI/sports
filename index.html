@@ -250,7 +250,10 @@
             </button>
           </div>
 
-          <button id="btn-sound" type="button" onclick="toggleSound()" class="p-1.5 sm:p-2 rounded-xl bg-workcard hover:bg-workcard2 border border-workborder text-xs font-mono text-slate-200 transition cursor-pointer shrink-0" title="切换Web Audio提示音">
+          <button id="btn-wakelock" type="button" onclick="toggleKeepAwake()" class="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-medium text-emerald-300 transition cursor-pointer shrink-0" title="防止手机/电脑自动锁屏">
+            🔆 常亮
+          </button>
+          <button id="btn-sound" type="button" onclick="toggleSound()" class="p-1.5 sm:p-2 rounded-xl bg-workcard hover:bg-workcard2 border border-workborder text-xs font-mono text-slate-200 transition cursor-pointer shrink-0" title="切换倒计时提示音">
             🔊
           </button>
           <button type="button" onclick="openOfflineHelp()" class="px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-workcard hover:bg-workcard2 border border-workborder text-xs font-medium text-slate-300 transition cursor-pointer shrink-0" title="离线保存与添加到桌面">
@@ -1049,6 +1052,7 @@
     let state = {
       env: "A",
       soundEnabled: true,
+      keepAwake: true,
       sessionSeconds: 0,
       completedDays: {}
     };
@@ -1069,28 +1073,193 @@
     }
 
     // =========================================================================
-    // 4. WEB AUDIO API BEEP SYNTHESIZER (COUNTDOWN + DISTINCT LAST 5s ALERT)
+    // 4. MOBILE-SAFE AUDIO ENGINE (HTML5 WAV POOL + WEB AUDIO FALLBACK)
+    //    HTML5 <audio> plays on iOS Media Channel, bypassing iPhone Mute Switch!
     // =========================================================================
     let audioCtx = null;
+    const wavPool = {};
+    let audioUnlocked = false;
+
+    function buildWavDataUri(segments) {
+      const sampleRate = 22050;
+      let totalSec = 0;
+      segments.forEach(s => {
+        totalSec = Math.max(totalSec, (s.t || 0) + s.d);
+      });
+      const totalSamples = Math.max(1, Math.ceil((totalSec + 0.02) * sampleRate));
+      const samples = new Float32Array(totalSamples);
+
+      segments.forEach(seg => {
+        const startIdx = Math.floor((seg.t || 0) * sampleRate);
+        const len = Math.floor(seg.d * sampleRate);
+        const freq = seg.f;
+        const gain = seg.g || 0.3;
+        const wave = seg.w || "triangle";
+        const attack = Math.min(len * 0.15, Math.floor(0.012 * sampleRate));
+
+        for (let i = 0; i < len; i++) {
+          const idx = startIdx + i;
+          if (idx >= totalSamples) break;
+          const phase = (i * freq) / sampleRate;
+          const frac = phase - Math.floor(phase);
+          let val = 0;
+          if (wave === "sine") {
+            val = Math.sin(2 * Math.PI * phase);
+          } else if (wave === "square") {
+            val = frac < 0.5 ? 0.7 : -0.7;
+          } else if (wave === "sawtooth") {
+            val = 2 * frac - 1;
+          } else {
+            val = 1 - 4 * Math.abs(Math.round(frac - 0.25) - (frac - 0.25));
+          }
+          let env = 1;
+          if (i < attack) env = i / Math.max(1, attack);
+          else env = Math.max(0, 1 - (i - attack) / Math.max(1, len - attack));
+          samples[idx] += val * gain * env;
+        }
+      });
+
+      const buffer = new ArrayBuffer(44 + totalSamples * 2);
+      const view = new DataView(buffer);
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + totalSamples * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, totalSamples * 2, true);
+
+      for (let i = 0; i < totalSamples; i++) {
+        const clamped = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(44 + i * 2, clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff, true);
+      }
+
+      const bytes = new Uint8Array(buffer);
+      let bin = "";
+      const chunk = 8192;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return "data:audio/wav;base64," + btoa(bin);
+    }
+
+    function initAudioPool() {
+      const specs = {
+        tickWork: [{ f: 620, t: 0, d: 0.08, g: 0.45, w: "triangle" }],
+        tickRest: [{ f: 500, t: 0, d: 0.075, g: 0.40, w: "triangle" }],
+        alertStop: [
+          { f: 1046.5, t: 0, d: 0.09, g: 0.55, w: "square" },
+          { f: 783.99, t: 0.11, d: 0.14, g: 0.50, w: "triangle" }
+        ],
+        alertStart5: [{ f: 783.99, t: 0, d: 0.16, g: 0.55, w: "sawtooth" }],
+        alertStart4: [{ f: 880.0, t: 0, d: 0.16, g: 0.55, w: "sawtooth" }],
+        alertStart3: [{ f: 987.77, t: 0, d: 0.16, g: 0.55, w: "sawtooth" }],
+        alertStart2: [{ f: 1046.5, t: 0, d: 0.16, g: 0.55, w: "sawtooth" }],
+        alertStart1: [{ f: 1174.66, t: 0, d: 0.18, g: 0.60, w: "sawtooth" }],
+        restStart: [
+          { f: 659.25, t: 0, d: 0.14, g: 0.50, w: "triangle" },
+          { f: 523.25, t: 0.18, d: 0.24, g: 0.50, w: "triangle" }
+        ],
+        workStart: [
+          { f: 880, t: 0, d: 0.11, g: 0.52, w: "triangle" },
+          { f: 880, t: 0.16, d: 0.11, g: 0.52, w: "triangle" },
+          { f: 1174.66, t: 0.32, d: 0.30, g: 0.58, w: "triangle" }
+        ],
+        complete: [
+          { f: 523.25, t: 0, d: 0.14, g: 0.50, w: "triangle" },
+          { f: 659.25, t: 0.16, d: 0.14, g: 0.50, w: "triangle" },
+          { f: 783.99, t: 0.32, d: 0.14, g: 0.50, w: "triangle" },
+          { f: 1046.5, t: 0.48, d: 0.38, g: 0.55, w: "triangle" }
+        ]
+      };
+
+      Object.keys(specs).forEach(key => {
+        const audio = new Audio(buildWavDataUri(specs[key]));
+        audio.preload = "auto";
+        audio.setAttribute("playsinline", "");
+        wavPool[key] = audio;
+      });
+    }
 
     function unlockAudio() {
       if (!state.soundEnabled) return;
       try {
+        if (navigator.audioSession) {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
+
+      try {
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
+          if (AC) audioCtx = new AC();
         }
-        if (audioCtx.state === "suspended") {
+        if (audioCtx && audioCtx.state !== "running") {
           audioCtx.resume();
         }
       } catch (e) {}
+
+      if (!audioUnlocked) {
+        audioUnlocked = true;
+        Object.values(wavPool).forEach(el => {
+          try {
+            el.muted = true;
+            const p = el.play();
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                el.pause();
+                el.currentTime = 0;
+                el.muted = false;
+              }).catch(() => {
+                el.muted = false;
+              });
+            } else {
+              el.muted = false;
+            }
+          } catch (e) {
+            el.muted = false;
+          }
+        });
+      }
+    }
+
+    function playWavKey(key, fallbackFn) {
+      if (!state.soundEnabled) return;
+      const el = wavPool[key];
+      if (el) {
+        try {
+          el.muted = false;
+          el.currentTime = 0;
+          const p = el.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              if (fallbackFn) fallbackFn();
+            });
+          }
+          return;
+        } catch (e) {}
+      }
+      if (fallbackFn) fallbackFn();
     }
 
     function playTone(freq, delay, duration, peakGain = 0.25, waveType = "triangle") {
       if (!state.soundEnabled) return;
       try {
-        unlockAudio();
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
         if (!audioCtx) return;
+        if (audioCtx.state !== "running") audioCtx.resume();
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1125,38 +1294,35 @@
           { f: 1046.5, t: 0.48, d: 0.38, g: 0.32, w: "triangle" }
         ]
       };
-      const notes = patterns[type] || patterns.workStart;
-      notes.forEach(n => playTone(n.f, n.t, n.d, n.g, n.w));
+      const key = patterns[type] ? type : "workStart";
+      playWavKey(key, () => {
+        patterns[key].forEach(n => playTone(n.f, n.t, n.d, n.g, n.w));
+      });
     }
 
-    /**
-     * Per-second countdown audio feedback:
-     * - remaining > 5s: soft rhythmic tick (440 Hz sine, subtle)
-     * - remaining 5..1s:
-     *    - WORK (prepare to STOP): sharp double-pulse alert (987Hz -> 740Hz)
-     *    - REST (prepare to START): rising pitch energetic chirp (increasing from 784Hz to 1175Hz)
-     */
     function playCountdownTick(remainingSec, stepType) {
       if (!state.soundEnabled || remainingSec <= 0) return;
 
       if (remainingSec > 5) {
-        // Clear, audible rhythmic tick for every second of the countdown
+        const key = stepType === "WORK" ? "tickWork" : "tickRest";
         const tickFreq = stepType === "WORK" ? 620 : 500;
-        playTone(tickFreq, 0, 0.08, 0.22, "triangle");
+        playWavKey(key, () => playTone(tickFreq, 0, 0.08, 0.22, "triangle"));
         return;
       }
 
-      // Last 5 seconds: distinct, louder, unmistakable sound
       if (stepType === "WORK") {
-        // Preparing to STOP: crisp descending double-beep alert
-        playTone(1046.5, 0, 0.09, 0.34, "square");
-        playTone(783.99, 0.11, 0.13, 0.28, "triangle");
+        playWavKey("alertStop", () => {
+          playTone(1046.5, 0, 0.09, 0.34, "square");
+          playTone(783.99, 0.11, 0.13, 0.28, "triangle");
+        });
       } else {
-        // REST -> Preparing to START: rising tension pitch as countdown approaches 0
         const risingFreqs = { 5: 783.99, 4: 880.0, 3: 987.77, 2: 1046.5, 1: 1174.66 };
         const f = risingFreqs[remainingSec] || 987.77;
-        playTone(f, 0, 0.16, 0.34, "sawtooth");
-        playTone(f * 1.5, 0, 0.14, 0.16, "sine");
+        const key = `alertStart${remainingSec}`;
+        playWavKey(key, () => {
+          playTone(f, 0, 0.16, 0.34, "sawtooth");
+          playTone(f * 1.5, 0, 0.14, 0.16, "sine");
+        });
       }
     }
 
@@ -1165,11 +1331,102 @@
       saveState();
       updateSoundButton();
       if (state.soundEnabled) {
+        audioUnlocked = false;
         unlockAudio();
         playChime("workStart");
         showToast("已开启倒计时与最后5秒提示音", "emerald");
       } else {
         showToast("已切换为静音模式", "amber");
+      }
+    }
+
+    // =========================================================================
+    // 4B. SCREEN KEEP-AWAKE MANAGER (WAKE LOCK API + SILENT VIDEO FALLBACK)
+    // =========================================================================
+    let wakeLockSentinel = null;
+    let keepAwakeVideo = null;
+
+    async function requestKeepAwake() {
+      if (!state.keepAwake) return;
+
+      // 1. Standard Screen Wake Lock API (Chrome, Edge, Safari 16.4+)
+      if ("wakeLock" in navigator) {
+        try {
+          if (!wakeLockSentinel || wakeLockSentinel.released) {
+            wakeLockSentinel = await navigator.wakeLock.request("screen");
+            wakeLockSentinel.addEventListener("release", () => {
+              wakeLockSentinel = null;
+            });
+          }
+        } catch (e) {}
+      }
+
+      // 2. Fallback silent looping video for older iOS / Standalone PWA
+      try {
+        if (!keepAwakeVideo) {
+          const canvas = document.createElement("canvas");
+          canvas.width = 2;
+          canvas.height = 2;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.fillStyle = "#0c0e12";
+            ctx.fillRect(0, 0, 2, 2);
+          }
+          if (canvas.captureStream) {
+            const stream = canvas.captureStream(1);
+            keepAwakeVideo = document.createElement("video");
+            keepAwakeVideo.muted = true;
+            keepAwakeVideo.playsInline = true;
+            keepAwakeVideo.loop = true;
+            keepAwakeVideo.setAttribute("muted", "");
+            keepAwakeVideo.setAttribute("playsinline", "");
+            keepAwakeVideo.style.cssText = "position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;bottom:0;right:0;";
+            keepAwakeVideo.srcObject = stream;
+            document.body.appendChild(keepAwakeVideo);
+          }
+        }
+        if (keepAwakeVideo && keepAwakeVideo.paused) {
+          keepAwakeVideo.play().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function releaseKeepAwake() {
+      if (wakeLockSentinel) {
+        try {
+          wakeLockSentinel.release();
+        } catch (e) {}
+        wakeLockSentinel = null;
+      }
+      if (keepAwakeVideo) {
+        try {
+          keepAwakeVideo.pause();
+        } catch (e) {}
+      }
+    }
+
+    function toggleKeepAwake() {
+      state.keepAwake = !state.keepAwake;
+      saveState();
+      updateWakeLockButton();
+      if (state.keepAwake) {
+        requestKeepAwake();
+        showToast("🔆 已开启屏幕常亮（防自动锁屏）", "emerald");
+      } else {
+        releaseKeepAwake();
+        showToast("已关闭屏幕常亮，恢复系统自动锁屏", "amber");
+      }
+    }
+
+    function updateWakeLockButton() {
+      const btn = document.getElementById("btn-wakelock");
+      if (!btn) return;
+      if (state.keepAwake) {
+        btn.className = "px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-medium text-emerald-300 transition cursor-pointer shrink-0";
+        btn.textContent = "🔆 常亮";
+      } else {
+        btn.className = "px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-workcard hover:bg-workcard2 border border-workborder text-xs font-medium text-slate-400 transition cursor-pointer shrink-0";
+        btn.textContent = "🌙 常亮关";
       }
     }
 
@@ -1879,12 +2136,27 @@
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       generateAppleTouchIcon();
+      initAudioPool();
       loadState();
       updateSoundButton();
+      updateWakeLockButton();
       renderTopSessionTimer();
       renderHub();
-      document.addEventListener("touchstart", unlockAudio, { passive: true });
-      document.addEventListener("click", unlockAudio, { passive: true });
+
+      const handleFirstGesture = () => {
+        unlockAudio();
+        if (state.keepAwake) requestKeepAwake();
+      };
+      document.addEventListener("touchstart", handleFirstGesture, { passive: true });
+      document.addEventListener("click", handleFirstGesture, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && state.keepAwake) {
+          requestKeepAwake();
+        }
+      });
+      window.addEventListener("focus", () => {
+        if (state.keepAwake) requestKeepAwake();
+      });
     });
   </script>
 </body>
