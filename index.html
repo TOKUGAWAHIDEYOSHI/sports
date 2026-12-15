@@ -858,6 +858,169 @@
           <path d="M 122 86 Q 134 74 146 86" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
           <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">RELAX // 全身静态拉伸与腹式呼吸</text>
         `,
+        cat_cow: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <!-- Quadruped hands & knees on yoga mat -->
+          <circle cx="174" cy="64" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <!-- Arched thoracic spine (Cat) + dotted neutral/Cow curve -->
+          <path d="M 164 68 Q 126 44 82 72" fill="none" stroke="#f8fafc" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M 164 72 Q 126 88 82 74" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round"/>
+          <!-- Arms straight down to mat -->
+          <line x1="158" y1="68" x2="158" y2="120" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+          <!-- Thighs down to knees on mat, shins back -->
+          <polyline points="82,72 82,118 48,118" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Thoracic spine highlight between shoulder blades -->
+          <ellipse cx="132" cy="58" rx="16" ry="8" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="132" y1="36" x2="132" y2="82" stroke="${accent}" stroke-width="1.8" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">CAT-COW // 四足跪姿猫牛式胸椎呼吸</text>
+        `,
+        thoracic_open: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="156" cy="94" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="148" y1="98" x2="96" y2="114" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="96,114 128,118 118,104" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="142" y1="98" x2="122" y2="56" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="128" cy="96" rx="14" ry="7" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <path d="M 152 84 A 34 34 0 0 0 124 58" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">THORACIC // 胸椎旋转打开练习</text>
+        `,
+        chin_tuck: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <rect x="158" y="20" width="10" height="106" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="136" cy="36" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="136" y1="45" x2="136" y2="88" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="136" y1="88" x2="126" y2="126" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="136" y1="88" x2="146" y2="126" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <polyline points="136,54 114,42 116,24" fill="none" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="136" cy="36" r="11" fill="${glow}" stroke="${accent}" stroke-width="1.3"/>
+          <line x1="116" y1="36" x2="132" y2="36" stroke="${accent}" stroke-width="2" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">POSTURE // 收下巴+靠墙天使</text>
+        `,
+        hip_9090: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="120" cy="48" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="120" y1="57" x2="120" y2="96" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="120,96 154,96 146,118" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="120,96 86,96 76,118" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="120" cy="96" rx="16" ry="7" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <path d="M 94 74 A 28 28 0 0 1 146 74" fill="none" stroke="${accent}" stroke-width="1.8" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">HIP 90/90 // 髋关节内外旋平衡</text>
+        `,
+        single_rdl: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="170" cy="60" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="162" y1="64" x2="102" y2="72" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="102" y1="72" x2="48" y2="66" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <line x1="102" y1="72" x2="108" y2="126" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="146" y1="66" x2="142" y2="100" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="132" y="98" width="20" height="8.5" rx="2" fill="${plate}"/>
+          <ellipse cx="104" cy="92" rx="7" ry="16" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">1-LEG RDL // 单腿硬拉抗旋平衡</text>
+        `,
+        scapular_pushup: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="182" cy="74" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="173" y1="78" x2="52" y2="115" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <line x1="162" y1="82" x2="162" y2="120" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="158" cy="82" r="8.5" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="144" y1="70" x2="144" y2="92" stroke="${accent}" stroke-width="1.8" marker-start="url(#arr_${uid})" marker-end="url(#arr_${uid})"/>
+          <text x="12" y="18" fill="#94a3b8" font-size="9.5" font-family="monospace">SCAPULA // 前锯肌肩胛推撑</text>
+        `,
+        supine_chin_tuck: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="52" cy="110" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="60" y1="113" x2="148" y2="113" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <polyline points="148,113 176,94 198,118" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="45" y1="95" x2="62" y2="95" stroke="${accent}" stroke-width="2" marker-end="url(#arrow-${accent.replace('#','')})"/>
+          <path d="M52 103 L56 109" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="120" y="140" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">SUPINE CHIN TUCK // 仰卧收下巴</text>
+        `,
+        ytw_raise: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="152" cy="54" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="145" y1="59" x2="96" y2="78" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <polyline points="96,78 86,104 82,126" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="96,78 106,104 102,126" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="138" y1="62" x2="178" y2="34" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="138" y1="62" x2="172" y2="62" stroke="${accent}" stroke-width="2" stroke-dasharray="3,2" stroke-linecap="round"/>
+          <polyline points="138,62 152,78 168,72" fill="none" stroke="${accent}" stroke-width="2" stroke-dasharray="3,2" stroke-linecap="round"/>
+          <text x="184" y="34" font-size="8" font-family="monospace" fill="${accent}">Y</text>
+          <text x="176" y="65" font-size="8" font-family="monospace" fill="${accent}">T</text>
+          <text x="172" y="76" font-size="8" font-family="monospace" fill="${accent}">W</text>
+          <text x="120" y="142" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">Y-T-W RAISE // 俯身YTW肩袖激活</text>
+        `,
+        w_raise: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="154" cy="54" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="147" y1="59" x2="96" y2="80" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <polyline points="96,80 86,105 82,126" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="96,80 106,105 102,126" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="138,63 122,79 156,74" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="153" y="68" width="9" height="9" rx="2" fill="#f8fafc" stroke="${accent}" stroke-width="1.2"/>
+          <path d="M148 86 Q160 80 164 68" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arrow-${accent.replace('#','')})"/>
+          <text x="120" y="142" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">W-RAISE // 俯身屈肘90°外旋夹背</text>
+        `,
+        dead_bug: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="56" cy="110" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="64" y1="113" x2="136" y2="113" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <ellipse cx="102" cy="113" rx="20" ry="6" fill="${glow}" stroke="${accent}" stroke-width="1.4"/>
+          <line x1="74" y1="111" x2="74" y2="74" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="74" y1="111" x2="36" y2="108" stroke="${accent}" stroke-width="2.4" stroke-dasharray="3,2" stroke-linecap="round"/>
+          <polyline points="136,113 136,84 166,84" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="136" y1="113" x2="188" y2="108" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="120" y="140" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">DEAD BUG // 仰卧死虫式抗旋</text>
+        `,
+        side_plank: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="176" cy="70" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="168" y1="74" x2="48" y2="117" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <polyline points="158,78 156,118 172,118" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="158" y1="78" x2="158" y2="48" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="114" cy="96" rx="18" ry="6" transform="rotate(-19 114 96)" fill="${glow}" stroke="${accent}" stroke-width="1.5"/>
+          <line x1="114" y1="116" x2="114" y2="103" stroke="${accent}" stroke-width="2" marker-end="url(#arrow-${accent.replace('#','')})"/>
+          <text x="120" y="140" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">SIDE PLANK // 侧平板支撑防侧倾</text>
+        `,
+        bird_dog: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="152" cy="74" r="7" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="144" y1="79" x2="94" y2="82" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="138" y1="80" x2="138" y2="118" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round"/>
+          <polyline points="94,82 94,118 76,118" fill="none" stroke="#cbd5e1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="140" y1="79" x2="188" y2="74" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="94" y1="82" x2="44" y2="78" stroke="${accent}" stroke-width="2.8" stroke-linecap="round"/>
+          <ellipse cx="118" cy="81" rx="16" ry="5.5" fill="${glow}" stroke="${accent}" stroke-width="1.4"/>
+          <text x="120" y="140" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">BIRD-DOG // 四足跪姿鸟狗式</text>
+        `,
+        cossack_squat: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <circle cx="88" cy="52" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="88" y1="60" x2="92" y2="86" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <polyline points="92,86 64,96 70,126" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="92" y1="86" x2="168" y2="124" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
+          <line x1="88" y1="64" x2="114" y2="72" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="168" y1="124" x2="174" y2="116" stroke="${accent}" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="120" y="142" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">COSSACK // 哥萨克侧蹲髋灵活</text>
+        `,
+        wall_sit: `
+          <line x1="22" y1="126" x2="218" y2="126" stroke="#334155" stroke-width="2"/>
+          <rect x="66" y="24" width="10" height="102" rx="2" fill="#1e293b" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="84" cy="48" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="82" y1="56" x2="82" y2="88" stroke="#cbd5e1" stroke-width="3.6" stroke-linecap="round"/>
+          <polyline points="82,88 124,88 124,126" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="104" cy="88" rx="16" ry="6" fill="${glow}" stroke="${accent}" stroke-width="1.4"/>
+          <line x1="94" y1="48" x2="78" y2="48" stroke="${accent}" stroke-width="1.8"/>
+          <text x="120" y="142" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">WALL SIT // 靠墙静蹲收下巴</text>
+        `,
+        clamshell: `
+          <rect x="22" y="120" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+          <circle cx="176" cy="108" r="7.5" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
+          <line x1="168" y1="112" x2="108" y2="112" stroke="#cbd5e1" stroke-width="3.4" stroke-linecap="round"/>
+          <polyline points="108,112 72,114 96,118" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="108,112 76,90 96,118" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M74 108 Q68 98 76 92" fill="none" stroke="${accent}" stroke-width="1.8" marker-end="url(#arrow-${accent.replace('#','')})"/>
+          <text x="120" y="140" text-anchor="middle" font-size="8.5" font-family="monospace" fill="#94a3b8">CLAMSHELL // 侧卧贝壳式臀中肌</text>
+        `,
         stretch: `
           <rect x="22" y="118" width="196" height="5" rx="2.5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
           <circle cx="178" cy="108" r="8" fill="none" stroke="#cbd5e1" stroke-width="2.4"/>
@@ -886,78 +1049,77 @@
       A: {
         name: "A版：自己家 (双24kg哑铃+垫+矮台)",
         shortTag: "A版 · 自己家",
-        desc: "严格适配您的真实条件：一对最高 24kg 哑铃 + 瑜伽垫 + 保加利亚深蹲矮台（无任何卧推凳）。所有动作已拆分为独立单动作卡片，按 1.5 小时（90 分钟）编排。",
+        desc: "已融合体态矫正与功能恢复：针对胸椎变平、头前伸、骨盆左右旋与左右肌力不平衡，采用单侧主导力量 + 胸椎/髋关节灵活性激活，兼顾肌肉训练与约 1.5 小时训练容量。",
         days: {
           1: {
-            title: "Day 1 · 胸 + 手臂",
-            subtitle: "90分钟单动作流 · 地面卧推 + 矮台俯卧撑 + 独立手臂雕刻",
+            title: "Day 1 · 胸臂 + 上肢体态矫正",
+            subtitle: "90分钟 · 胸椎/颈部激活 + 单臂地面卧推纠偏 + 胸臂增肌",
             estMinutes: 90,
             exercises: [
-              { id: "A1_w1a", phase: "热身激活", pose: "warmup_upper", name: "肩袖绕环热身", muscle: "肩袖 / 胸肩预热", sets: 2, reps: "前后各 15 圈", workSec: 45, restSec: 30, cue: "充分润滑肩关节，避免后续卧推代偿" },
-              { id: "A1_w1b", phase: "热身激活", pose: "pushup", name: "瑜伽垫热身俯卧撑", muscle: "胸大肌 / 三头预热", sets: 2, reps: "15 次（不力竭）", workSec: 45, restSec: 30, cue: "激活胸肌募集感，控制呼吸" },
-              { id: "A1_c1", phase: "胸部主项", pose: "floor_db_press", name: "地面哑铃平板卧推（瑜伽垫上执行，一对）", muscle: "整体胸大肌 / 三头", sets: 6, reps: "8~12 次（可用单边 20~24kg）", workSec: 60, restSec: 100, cue: "仰卧瑜伽垫屈膝踩实，下落至大臂轻触地面即爆发推起（避免手肘重砸地板）" },
-              { id: "A1_c2", phase: "上胸强化", pose: "step_decline_pushup", name: "脚垫高俯卧撑（双脚踩在保加利亚蹲矮台上）", muscle: "上胸肌束（替代上斜卧推）", sets: 5, reps: "10~15 次（下落 3 秒慢离心）", workSec: 55, restSec: 85, cue: "利用矮台垫高双脚形成约 25°~35° 倾角，重点轰击上胸锁骨部" },
-              { id: "A1_c3", phase: "胸肌孤立", pose: "floor_db_fly", name: "地面哑铃飞鸟（瑜伽垫上执行）", muscle: "胸肌内侧 / 胸大肌拉伸", sets: 5, reps: "12~15 次", workSec: 55, restSec: 70, cue: "微屈肘打开双臂，大臂后侧轻触瑜伽垫即夹胸合拢，顶峰挤压 1 秒" },
-              { id: "A1_c4", phase: "胸肌耐力收尾", pose: "pushup", name: "瑜伽垫慢速宽距俯卧撑（3-1-1 离心控制）", muscle: "胸肌外沿 / 代谢压力", sets: 4, reps: "12~15 次", workSec: 55, restSec: 70, cue: "下落默数 3 秒榨干胸部糖原，保持核心绷紧不塌腰" },
-              { id: "A1_a1a", phase: "手臂二头", pose: "db_curl", name: "站姿哑铃交替弯举（一对）", muscle: "肱二头肌", sets: 3, reps: "10~12 次 / 侧", workSec: 50, restSec: 60, cue: "大臂贴紧躯干不晃腰，缓慢下放控制离心" },
-              { id: "A1_a1b", phase: "手臂二头", pose: "db_curl", name: "站姿哑铃锤式弯举（一对）", muscle: "肱肌 / 前臂", sets: 3, reps: "10~12 次 / 侧", workSec: 50, restSec: 60, cue: "掌心相对对握发力，增厚手臂外侧维度" },
-              { id: "A1_a2a", phase: "手臂三头", pose: "tricep_ext", name: "俯身哑铃臂屈伸", muscle: "肱三头肌外侧头", sets: 3, reps: "12~15 次", workSec: 50, restSec: 60, cue: "大臂固定平行地面，仅前臂向后伸直并顶峰夹紧" },
-              { id: "A1_a2b", phase: "手臂三头", pose: "diamond_pushup", name: "瑜伽垫钻石俯卧撑", muscle: "肱三头肌内侧与长头", sets: 3, reps: "10~15 次", workSec: 50, restSec: 60, cue: "双手拇指食指呈三角，大臂贴近体侧推起" },
-              { id: "A1_a3a", phase: "二头收尾", pose: "db_curl", name: "哑铃集中弯举（收尾泵感）", muscle: "肱二头肌肌峰", sets: 3, reps: "12 次 / 侧", workSec: 50, restSec: 55, cue: "顶峰旋转小指朝上充分挤压二头肌" },
-              { id: "A1_a3b", phase: "三头收尾", pose: "tricep_ext", name: "哑铃颈后臂屈伸（收尾泵感）", muscle: "肱三头肌长头", sets: 3, reps: "15 次", workSec: 50, restSec: 55, cue: "肘部尽量收紧朝向天花板，充分拉伸三头肌" },
-              { id: "A1_s1a", phase: "拉伸收尾", pose: "stretch_chest_wall", name: "胸大肌靠墙拉伸", muscle: "胸大肌 / 前束柔韧", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "手臂贴墙微转躯干，感受胸前充分拉开" },
-              { id: "A1_s1b", phase: "拉伸收尾", pose: "stretch_arm", name: "手臂二头/三头静态拉伸", muscle: "手臂柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "平稳呼吸降低心率，放松手臂肌群" }
+              { id: "A1_w1", phase: "体态激活 · 胸椎", pose: "thoracic_open", name: "侧卧胸椎旋转打开（Open Book）", muscle: "改善胸椎变平 / 胸椎旋转", sets: 2, reps: "每侧 10 次（深呼吸停顿 2 秒）", workSec: 60, restSec: 25, cue: "屈膝夹紧垫面固定骨盆不跟着翻动，仅转动胸椎让肩胛贴地" },
+              { id: "A1_w2", phase: "体态激活 · 头前伸", pose: "chin_tuck", name: "靠墙天使（全程保持收下巴）", muscle: "深层颈屈肌 / 下斜方肌", sets: 2, reps: "12 次慢速贴墙滑行", workSec: 55, restSec: 25, cue: "后脑勺、胸椎与骶骨轻贴墙面，收下巴成双下巴状，对抗头前伸" },
+              { id: "A1_w3", phase: "功能稳定 · 前锯肌", pose: "scapular_pushup", name: "瑜伽垫前锯肌肩胛推撑（直臂）", muscle: "前锯肌 / 两侧肩胛对称", sets: 3, reps: "15 次", workSec: 45, restSec: 30, cue: "手肘保持完全伸直，仅做肩胛骨向两侧推开与向脊柱夹紧，改善左右肩发力差异" },
+              { id: "A1_c1", phase: "胸部纠偏主项", pose: "floor_db_press", name: "单臂地面哑铃卧推（弱侧先做，抗旋核心）", muscle: "左右胸肩平衡 / 核心抗旋", sets: 6, reps: "8~10 次 / 侧（先做较弱一侧）", workSec: 70, restSec: 85, cue: "只握单侧哑铃卧推！强迫骨盆与肋骨锁紧抗旋，强侧严格匹配弱侧次数，纠正左右肩发力不均" },
+              { id: "A1_c2", phase: "胸部主项", pose: "floor_db_press", name: "双臂地面哑铃平板卧推（一对）", muscle: "整体胸大肌 / 三头", sets: 4, reps: "8~12 次", workSec: 55, restSec: 90, cue: "双侧发力感对齐后做双臂重负荷推举，大臂轻触垫面即推起" },
+              { id: "A1_c3", phase: "上胸与肩胛稳定", pose: "step_decline_pushup", name: "脚垫高俯卧撑（双脚踩矮台，顶峰推肩胛）", muscle: "上胸肌束 / 前锯肌", sets: 4, reps: "10~15 次（下落 3 秒）", workSec: 55, restSec: 80, cue: "推到顶峰时顺势把胸椎向上推圆一点，激活前锯肌改善胸椎变平" },
+              { id: "A1_c4", phase: "胸肌孤立", pose: "floor_db_fly", name: "地面哑铃飞鸟（瑜伽垫上执行）", muscle: "胸肌内侧 / 胸前打开", sets: 4, reps: "12~15 次", workSec: 55, restSec: 65, cue: "保持沉肩不耸肩，感受胸大肌充分拉伸" },
+              { id: "A1_a1", phase: "手臂二头纠偏", pose: "db_curl", name: "站姿单侧哑铃交替弯举（弱侧先起）", muscle: "肱二头肌对称度", sets: 4, reps: "10~12 次 / 侧", workSec: 55, restSec: 60, cue: "贴墙或站姿保持头颈中立不前伸，弱侧先力竭、强侧不超量" },
+              { id: "A1_a2", phase: "手臂三头", pose: "tricep_ext", name: "单臂俯身哑铃臂屈伸", muscle: "肱三头肌左右平衡", sets: 4, reps: "12~15 次 / 侧", workSec: 55, restSec: 60, cue: "大臂平行地面，保持左右肩胛下沉一致" },
+              { id: "A1_a3", phase: "手臂收尾", pose: "diamond_pushup", name: "瑜伽垫钻石俯卧撑", muscle: "肱三头肌 / 胸内侧", sets: 3, reps: "10~15 次", workSec: 50, restSec: 60, cue: "下巴微收不低头看脚尖" },
+              { id: "A1_c5", phase: "练后燃脂", pose: "cardio", name: "练后低强度稳态有氧（保持中立头位）", muscle: "脂肪氧化 / 体态巩固", sets: 1, reps: "10 分钟稳态快走或踏步", workSec: 600, restSec: 45, cue: "保持耳垂对准肩峰，不低头看手机" },
+              { id: "A1_s1a", phase: "体态拉伸", pose: "stretch_chest_wall", name: "胸小肌/胸大肌靠墙拉伸（改善圆肩头前伸）", muscle: "胸前肌群松解", sets: 1, reps: "每侧 60 秒 × 2 轮", workSec: 210, restSec: 15, cue: "手肘略高于肩贴墙，微转躯干放松导致肩前引的胸小肌" },
+              { id: "A1_s1b", phase: "体态拉伸", pose: "stretch_arm", name: "手臂与上斜方肌放松拉伸", muscle: "颈肩减压 / 手臂恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "轻柔放松颈侧与手臂，还原中立头位" }
             ]
           },
           2: {
-            title: "Day 2 · 背 + 肩",
-            subtitle: "90分钟单动作流 · 扶矮台单臂划船 + 高跪姿推举 + 练后有氧",
+            title: "Day 2 · 背肩 + 胸椎头前伸矫正",
+            subtitle: "90分钟 · 胸椎节段激活 + 扶矮台单臂划船 + 单臂推举纠偏",
             estMinutes: 90,
             exercises: [
-              { id: "A2_w1a", phase: "热身激活", pose: "warmup_upper", name: "瑜伽垫猫式胸椎伸展", muscle: "胸椎灵活性", sets: 2, reps: "12 次慢速呼吸", workSec: 45, restSec: 30, cue: "呼气拱背、吸气塌腰，松解胸椎僵硬" },
-              { id: "A2_w1b", phase: "热身激活", pose: "warmup_upper", name: "俯身 YTW 肩袖激活", muscle: "下斜方肌 / 肩袖", sets: 2, reps: "12 次", workSec: 45, restSec: 30, cue: "唤醒菱形肌与肩袖肌群，避免斜方肌上束代偿" },
-              { id: "A2_b1", phase: "背部厚度", pose: "one_arm_row", name: "扶矮台单臂哑铃划船（单只最高 24kg）", muscle: "背阔肌 / 大圆肌", sets: 6, reps: "10~12 次 / 侧", workSec: 65, restSec: 85, cue: "一手撑在保加利亚蹲矮台保持背部平直，肘部向髋部方向拉起，顶峰停顿 1 秒" },
-              { id: "A2_b2", phase: "中背强化", pose: "bent_over_row", name: "俯身双臂哑铃划船（双手各持 1 只）", muscle: "中背部 / 斜方肌中下束", sets: 5, reps: "10~12 次", workSec: 55, restSec: 85, cue: "屈髋俯身约 45°，核心绷紧不圆腰，双肘向后上方拉紧" },
-              { id: "A2_b3", phase: "后链细节", pose: "superman", name: "瑜伽垫俯卧超人式夹背", muscle: "竖脊肌 / 菱形肌", sets: 4, reps: "15 次（顶峰停顿 1 秒）", workSec: 50, restSec: 55, cue: "俯卧于瑜伽垫上，双手双脚同时抬起并向后夹紧肩胛骨" },
-              { id: "A2_sh1", phase: "肩部推举", pose: "kneeling_press", name: "瑜伽垫高跪姿双哑铃推举（无靠背版）", muscle: "三角肌前束 / 中束 / 核心稳定", sets: 5, reps: "8~12 次", workSec: 55, restSec: 85, cue: "双膝跪于瑜伽垫上，臀腹收紧防止腰椎超伸" },
-              { id: "A2_sh2a", phase: "肩部宽度", pose: "lateral_raise", name: "站姿双哑铃侧平举", muscle: "三角肌中束", sets: 4, reps: "12~15 次", workSec: 50, restSec: 60, cue: "手肘微屈引领向上至肩平，控制下落速度，拒绝甩腰" },
-              { id: "A2_sh2b", phase: "后束雕刻", pose: "rear_delt_fly", name: "俯身双哑铃反向飞鸟", muscle: "三角肌后束", sets: 4, reps: "12~15 次", workSec: 50, restSec: 60, cue: "屈髋俯身，双臂向斜后方展开，专注后束发力" },
-              { id: "A2_sh3a", phase: "前束雕刻", pose: "front_raise", name: "站姿双哑铃前平举", muscle: "三角肌前束", sets: 3, reps: "12 次", workSec: 45, restSec: 55, cue: "双臂交替或同时前平举至与肩同高，不借力后仰" },
-              { id: "A2_sh3b", phase: "体态强化", pose: "rear_delt_fly", name: "俯身 W 字夹背", muscle: "肩袖外旋 / 中下斜方肌", sets: 3, reps: "15 次", workSec: 45, restSec: 55, cue: "屈肘呈 W 字向后上方夹紧肩胛骨，改善圆肩驼背" },
-              { id: "A2_c1", phase: "练后燃脂收尾", pose: "cardio", name: "练后低强度稳态有氧（原地快走 / 踏步 / 跳绳）", muscle: "脂肪氧化收尾", sets: 1, reps: "10 分钟连续稳态", workSec: 600, restSec: 45, cue: "力量消耗糖原后直接衔接低强度有氧，最大化燃脂效率" },
-              { id: "A2_s1a", phase: "拉伸收尾", pose: "stretch_lat", name: "门框背阔肌拉伸", muscle: "背阔肌柔韧", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "双手抓门框髋部向后推，充分拉长背阔肌" },
-              { id: "A2_s1b", phase: "拉伸收尾", pose: "stretch_shoulder", name: "三角肌交叉拉伸", muscle: "肩部柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "一臂横过胸前，另一手轻压肘部拉伸三角肌" }
+              { id: "A2_w1", phase: "体态激活 · 胸椎", pose: "cat_cow", name: "瑜伽垫猫牛式胸椎节段呼吸", muscle: "改善胸椎变平 / 胸椎灵活性", sets: 2, reps: "12 次慢速呼吸", workSec: 55, restSec: 25, cue: "重点把注意力放在肩胛骨之间（胸椎段）的拱起与舒展，而非只折腰椎" },
+              { id: "A2_w2a", phase: "体态激活 · 头前伸", pose: "supine_chin_tuck", name: "仰卧收下巴深层颈屈肌激活", muscle: "深层颈屈肌 / 改善头前伸", sets: 2, reps: "10 次（每次保持 3 秒）", workSec: 40, restSec: 20, cue: "平躺瑜伽垫上，后脑勺轻压垫面不抬头，收下巴成双下巴状" },
+              { id: "A2_w2b", phase: "体态激活 · 肩袖", pose: "ytw_raise", name: "俯身 YTW 肩袖与中下斜方肌激活", muscle: "中下斜方肌 / 肩袖外旋", sets: 2, reps: "Y-T-W 连续 8 组", workSec: 40, restSec: 20, cue: "俯身保持脊柱中立收下巴，依次举成 Y、T、W 字，全程沉肩夹背不耸肩" },
+              { id: "A2_b1", phase: "背部纠偏主项", pose: "one_arm_row", name: "扶矮台单臂哑铃划船（弱侧先做，最高 24kg）", muscle: "背阔肌 / 左右肩背平衡", sets: 6, reps: "10~12 次 / 侧", workSec: 65, restSec: 80, cue: "弱侧手臂先做，仔细体会肩胛骨先下沉再向脊柱后缩的发力感，强侧匹配同等次数" },
+              { id: "A2_b2", phase: "中背强化", pose: "bent_over_row", name: "俯身双臂哑铃划船（保持收下巴中立颈）", muscle: "中背部 / 斜方肌中下束", sets: 4, reps: "10~12 次", workSec: 55, restSec: 80, cue: "眼睛看地面前方 1 米处（不要抬头看镜子），防止头前伸代偿" },
+              { id: "A2_b3", phase: "体态黄金动作", pose: "w_raise", name: "俯身哑铃 W 字外旋夹背", muscle: "肩袖外旋 / 菱形肌 / 对抗驼背圆肩", sets: 4, reps: "15 次（顶峰停顿 2 秒）", workSec: 55, restSec: 60, cue: "屈肘约 90° 夹向腰侧，大臂外展约 45°、大拇指朝后上方外旋抬起，从上方看躯干与双臂成 W 字，顶峰夹紧肩胛停 2 秒" },
+              { id: "A2_sh1", phase: "肩部纠偏主项", pose: "kneeling_press", name: "高跪姿单臂哑铃推举（弱侧先做，对侧臀收紧）", muscle: "三角肌对称度 / 骨盆防旋", sets: 6, reps: "8~10 次 / 侧", workSec: 60, restSec: 70, cue: "单膝或高跪姿单臂推举，既纠正左右肩发力差，又用核心锁死骨盆旋转" },
+              { id: "A2_sh2", phase: "肩部宽度", pose: "lateral_raise", name: "站姿双哑铃侧平举（沉肩版）", muscle: "三角肌中束", sets: 4, reps: "12~15 次", workSec: 50, restSec: 60, cue: "若发现某侧斜方肌容易耸起，先降重或微前倾 15° 找到中束孤立感" },
+              { id: "A2_sh3", phase: "后束雕刻", pose: "rear_delt_fly", name: "俯身双哑铃反向飞鸟", muscle: "三角肌后束", sets: 4, reps: "12~15 次", workSec: 50, restSec: 60, cue: "双臂向斜后方展开，把肩膀往后拉回中立位" },
+              { id: "A2_c1", phase: "练后燃脂", pose: "cardio", name: "练后低强度稳态有氧（保持收腹挺胸步态）", muscle: "脂肪氧化 / 步态巩固", sets: 1, reps: "17 分钟稳态快走或踏步", workSec: 1020, restSec: 45, cue: "利用刚才激活好的背肩姿态保持头颈中立、双臂对称摆动" },
+              { id: "A2_s1a", phase: "体态拉伸", pose: "stretch_lat", name: "门框背阔肌拉伸（两侧对比拉伸）", muscle: "背阔肌灵活性", sets: 1, reps: "每侧 50 秒 × 2 轮", workSec: 200, restSec: 15, cue: "哪侧更紧就多停留 15 秒" },
+              { id: "A2_s1b", phase: "体态拉伸", pose: "stretch_shoulder", name: "三角肌后束交叉静态拉伸", muscle: "肩部与颈后松解", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "放松紧绷的上斜方肌与肩后侧" }
             ]
           },
           3: {
-            title: "Day 3 · 下肢 + 腹部",
-            subtitle: "90分钟单动作流 · 双哑铃 48kg 深蹲硬拉 + 保加利亚蹲 + 独立核心",
+            title: "Day 3 · 下肢 + 骨盆髋部功能重建",
+            subtitle: "90分钟 · 90/90 髋解锁 + 单腿硬拉/保加利亚蹲纠偏 + 抗旋核心",
             estMinutes: 90,
             exercises: [
-              { id: "A3_w1a", phase: "热身激活", pose: "warmup_lower", name: "髋关节绕环 + 瑜伽垫热身臀桥", muscle: "髋膝踝与臀部唤醒", sets: 2, reps: "臀桥 15 次", workSec: 45, restSec: 30, cue: "充分激活臀大肌，预防膝关节代偿" },
-              { id: "A3_w1b", phase: "热身激活", pose: "cardio", name: "原地高抬腿动态热身", muscle: "下肢体温提升", sets: 2, reps: "40 秒", workSec: 40, restSec: 30, cue: "提升心率，润滑膝踝关节" },
-              { id: "A3_l1", phase: "下肢主项", pose: "double_db_squat", name: "双哑铃深蹲（双手各持 1 只，总重最高 48kg）", muscle: "股四头肌 / 臀大肌 / 核心", sets: 6, reps: "12~15 次", workSec: 65, restSec: 100, cue: "双手自然垂于体侧握紧一对 24kg 哑铃，下蹲至大腿平行地面" },
-              { id: "A3_l2", phase: "后链主项", pose: "db_rdl", name: "双哑铃罗马尼亚硬拉（RDL，总重最高 48kg）", muscle: "腘绳肌 / 臀大肌", sets: 5, reps: "10~12 次", workSec: 60, restSec: 85, cue: "屈髋向后推臀，一对哑铃贴紧腿前下放至小腿中段" },
-              { id: "A3_l3", phase: "单侧燃脂王", pose: "bulgarian_squat", name: "双哑铃保加利亚分腿蹲（后脚搭在矮台上）", muscle: "单侧臀腿 / 平衡 / 高心肺消耗", sets: 5, reps: "10~12 次 / 侧", workSec: 75, restSec: 85, cue: "后脚背搭在专用矮台上，躯干微前倾重心落在前脚跟" },
-              { id: "A3_l4", phase: "臀腿孤立", pose: "single_glute_bridge", name: "瑜伽垫单腿臀桥（可加哑铃负重）", muscle: "臀大肌 / 腘绳肌", sets: 4, reps: "15 次 / 侧", workSec: 60, restSec: 55, cue: "顶峰夹紧臀部停顿 1~2 秒，下放不彻底落地" },
-              { id: "A3_c1a", phase: "腹部雕刻", pose: "core_crunch", name: "瑜伽垫负重卷腹", muscle: "腹直肌上部", sets: 3, reps: "15~20 次", workSec: 50, restSec: 50, cue: "下背部始终紧贴瑜伽垫，呼气发力卷起" },
-              { id: "A3_c1b", phase: "腹部雕刻", pose: "core_crunch", name: "瑜伽垫仰卧举腿", muscle: "腹直肌下部", sets: 3, reps: "15 次", workSec: 50, restSec: 50, cue: "双腿并拢控制下放速度，下腰不离垫" },
-              { id: "A3_c2a", phase: "深层核心", pose: "plank_core", name: "瑜伽垫平板支撑", muscle: "腹横肌深层稳定", sets: 3, reps: "55 秒静态保持", workSec: 55, restSec: 50, cue: "骨盆微后倾收紧腹部，均匀呼吸不憋气" },
-              { id: "A3_c2b", phase: "核心抗旋", pose: "plank_core", name: "瑜伽垫死虫式核心控制", muscle: "深层核心协调", sets: 3, reps: "12 次 / 侧", workSec: 50, restSec: 50, cue: "对侧手脚缓慢下放，核心死死锁住下背部" },
-              { id: "A3_c3a", phase: "侧腹耐力", pose: "plank_core", name: "瑜伽垫侧平板支撑", muscle: "腹内外斜肌", sets: 2, reps: "45 秒 / 侧", workSec: 50, restSec: 45, cue: "保持骨盆稳定不塌腰" },
-              { id: "A3_c3b", phase: "侧腹雕刻", pose: "plank_core", name: "瑜伽垫俄罗斯转体", muscle: "腹斜肌", sets: 2, reps: "20 次 / 侧", workSec: 50, restSec: 45, cue: "双肩随躯干转动，控制节奏不甩腰" },
-              { id: "A3_s1a", phase: "拉伸收尾", pose: "stretch_quad", name: "股四头肌站姿拉伸", muscle: "大腿前侧柔韧", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "单手扶墙拉住脚踝向臀部靠拢，保持膝盖并拢" },
-              { id: "A3_s1b", phase: "拉伸收尾", pose: "stretch_hip_glute", name: "臀肌与髂腰肌静态拉伸", muscle: "髋部与臀肌恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "弓步跪姿重心前移，充分拉伸髋屈肌" }
+              { id: "A3_w1", phase: "体态激活 · 髋关节", pose: "hip_9090", name: "坐姿 90/90 髋关节内外旋切换", muscle: "纠正髋关节左右灵活度不对称", sets: 3, reps: "慢速切换 10 次（紧侧多停 5 秒）", workSec: 60, restSec: 25, cue: "双腿成两个 90° 坐地左右切换，若发现一侧内旋特别卡顿，在该侧终点深呼吸停顿" },
+              { id: "A3_w2a", phase: "体态激活 · 臀中肌", pose: "clamshell", name: "侧卧贝壳式髋外展（弱侧加做 5 次）", muscle: "臀中肌 / 骨盆横面稳定", sets: 2, reps: "每侧 15 次（弱侧 20 次）", workSec: 40, restSec: 20, cue: "骨盆垂直地面不向后倒，仅靠臀外侧发力打开膝盖" },
+              { id: "A3_w2b", phase: "体态激活 · 臀大肌", pose: "warmup_lower", name: "瑜伽垫双腿臀桥激活", muscle: "臀大肌 / 骨盆中立位", sets: 2, reps: "15 次（顶峰停顿 2 秒）", workSec: 40, restSec: 20, cue: "脚跟对称踩地，臀部发力顶起至躯干大腿成直线" },
+              { id: "A3_l1", phase: "下肢单侧纠偏王", pose: "bulgarian_squat", name: "双哑铃保加利亚分腿蹲（弱侧腿先做）", muscle: "纠正左右腿发力不平衡 / 臀腿增肌", sets: 6, reps: "10~12 次 / 侧", workSec: 70, restSec: 80, cue: "弱侧腿先做并定为标准次数！注意骨盆左右髂前上棘朝向正前方，严禁骨盆向后腿侧拧转" },
+              { id: "A3_l2", phase: "单腿抗旋后链", pose: "single_rdl", name: "单腿哑铃罗马尼亚硬拉（Single-Leg RDL）", muscle: "纠正骨盆左右旋 / 腘绳肌对称", sets: 5, reps: "10 次 / 侧", workSec: 65, restSec: 75, cue: "对侧手持哑铃（或轻重量双手），下放时想象骨盆像水平托盘一样不向悬空腿一侧翻起" },
+              { id: "A3_l3", phase: "下肢主项", pose: "double_db_squat", name: "双哑铃深蹲（双脚对称发力，总重最高 48kg）", muscle: "股四头肌 / 臀大肌", sets: 5, reps: "12~15 次", workSec: 60, restSec: 90, cue: "单侧激活后再做双腿深蹲，刻意把重心均匀分配到左右脚掌（大脚趾球+小脚趾球+脚跟）" },
+              { id: "A3_l4", phase: "臀部对称", pose: "single_glute_bridge", name: "瑜伽垫单腿臀桥（弱侧加做 1 组）", muscle: "臀大肌对称募集", sets: 4, reps: "15 次 / 侧", workSec: 60, restSec: 55, cue: "顶起时检查骨盆左右高度完全水平，不借腰椎代偿" },
+              { id: "A3_c1", phase: "骨盆中立核心", pose: "dead_bug", name: "瑜伽垫死虫式（Dead Bug，骨盆防旋）", muscle: "腹横肌 / 骨盆中立稳定", sets: 4, reps: "12 次 / 侧", workSec: 55, restSec: 50, cue: "下背部死死压住瑜伽垫，对侧手脚伸展时骨盆绝对不左右晃动" },
+              { id: "A3_c2", phase: "侧链抗旋", pose: "side_plank", name: "瑜伽垫侧平板支撑（改善骨盆侧倾旋转）", muscle: "腹内外斜肌 / 腰方肌对称", sets: 4, reps: "45 秒 / 侧", workSec: 55, restSec: 45, cue: "身体成一条直线，弱侧可多保持 5~10 秒" },
+              { id: "A3_c3", phase: "腹部雕刻", pose: "core_crunch", name: "瑜伽垫仰卧卷腹（收下巴不掰脖子）", muscle: "腹直肌", sets: 3, reps: "15~20 次", workSec: 50, restSec: 45, cue: "舌抵上腭微收下巴，用胸椎段卷起而非甩头" },
+              { id: "A3_c4", phase: "步态巩固有氧", pose: "cardio", name: "练后低强度步态校准有氧", muscle: "骨盆中立步态 / 燃脂", sets: 1, reps: "9 分钟稳态踏步", workSec: 540, restSec: 45, cue: "刻意感受左右脚均匀蹬地与骨盆稳定" },
+              { id: "A3_s1a", phase: "髋部纠偏拉伸", pose: "stretch_hip_glute", name: "单膝跪姿髂腰肌拉伸（改善骨盆旋移）", muscle: "髂腰肌 / 髋屈肌松解", sets: 1, reps: "每侧 60 秒 × 2 轮", workSec: 210, restSec: 15, cue: "后侧臀肌主动收紧微倾骨盆，重点拉伸较紧一侧的髋前侧" },
+              { id: "A3_s1b", phase: "下肢拉伸", pose: "stretch_quad", name: "站姿股四头肌静态拉伸", muscle: "左右髋周张力平衡", sets: 1, reps: "每侧 50 秒 × 2 轮", workSec: 200, restSec: 0, cue: "对比左右腿紧绷度，让较紧侧充分放松" }
             ]
           },
           4: {
-            title: "Day 4 · 有氧休息",
-            subtitle: "90分钟稳态燃脂 · 70分钟中低强度有氧 + 热身与全身筋膜恢复",
+            title: "Day 4 · 有氧 + 全身功能性体态恢复",
+            subtitle: "90分钟 · 步态有氧 60min + 胸椎/髋关节/头前伸专项功能松解",
             estMinutes: 90,
             exercises: [
-              { id: "A4_w1", phase: "热身激活", pose: "warmup_lower", name: "动态关节激活 + 原地踏步热身", muscle: "心肺预热 / 关节润滑", sets: 1, reps: "5 分钟循序渐进升温", workSec: 300, restSec: 60, cue: "从慢步逐渐过渡到目标心率区间" },
-              { id: "A4_c1", phase: "稳态燃脂有氧", pose: "cardio", name: "中低强度稳态有氧（快走 / 慢跑 / 室内跳绳间歇）", muscle: "脂肪氧化供能 / 心肺耐力", sets: 1, reps: "70 分钟连续计时（60%~70% 最大心率）", workSec: 4200, restSec: 120, cue: "保持微喘但能顺畅说话的节奏，大幅扩大热量缺口而不影响下一轮力量恢复" },
-              { id: "A4_s1", phase: "全身拉伸", pose: "stretch_fullbody", name: "瑜伽垫全身静态拉伸与腹式呼吸放松", muscle: "副交感神经激活", sets: 1, reps: "12 分钟深度拉伸放松", workSec: 720, restSec: 0, cue: "记录晨起空腹体重，保证充足睡眠与蛋白质摄入" }
+              { id: "A4_w1", phase: "体态功能串联", pose: "hip_9090", name: "坐姿 90/90 髋关节内外旋热身", muscle: "髋关节与胸椎联动", sets: 1, reps: "6 分钟慢速流畅串联", workSec: 360, restSec: 45, cue: "建立“骨盆稳、髋灵活、胸椎能转”的正确发力链" },
+              { id: "A4_c1", phase: "燃脂与步态重塑", pose: "cardio", name: "稳态燃脂有氧（头颈中立+对称摆臂步态）", muscle: "脂肪氧化 / 日常体态固化", sets: 1, reps: "62 分钟连续计时（60%~70% 最大心率）", workSec: 3720, restSec: 90, cue: "全程留意耳垂对准肩峰（不头前伸），左右脚蹬地力度均匀" },
+              { id: "A4_s1a", phase: "体态矫正 · 颈椎", pose: "chin_tuck", name: "靠墙收下巴贴墙恢复", muscle: "深层颈屈肌 / 改善头前伸", sets: 1, reps: "4 分钟轻柔保持", workSec: 240, restSec: 20, cue: "后脑勺、胸椎与骶骨贴墙，水平收下巴不仰头" },
+              { id: "A4_s1b", phase: "体态矫正 · 圆肩", pose: "stretch_chest_wall", name: "胸小肌靠墙静态拉伸", muscle: "胸大肌 / 胸小肌打开", sets: 1, reps: "每侧约 3 分钟", workSec: 350, restSec: 20, cue: "小臂贴墙或门框前倾，彻底释放肩颈前侧紧绷" },
+              { id: "A4_s1c", phase: "骨盆与全身放松", pose: "stretch_fullbody", name: "瑜伽垫全身静态拉伸与腹式呼吸放松", muscle: "骨盆中立 / 副交感恢复", sets: 1, reps: "9 分钟深度腹式呼吸", workSec: 540, restSec: 0, cue: "吸气时肋骨向两侧和后背扩张（改善胸椎变平），呼气放松骨盆" }
             ]
           }
         }
@@ -965,79 +1127,78 @@
       B: {
         name: "B版：女朋友家 (双3kg哑铃+自重)",
         shortTag: "B版 · 女朋友家",
-        desc: "充分利用您的 4 年自重训练功底：所有组合训练已拆分为独立单动作卡片，配合 3~4 秒慢离心与 3kg 哑铃高密度雕刻，总时长约 1.5 小时。",
+        desc: "已融合体态矫正与功能恢复：利用自重与 3kg 轻哑铃进行高控制度的胸椎激活、深层颈屈肌强化、肩胛对称训练与单腿抗旋，兼顾减脂塑形与约 1.5 小时容量。",
         days: {
           1: {
-            title: "Day 1 · 胸 + 手臂",
-            subtitle: "90分钟单动作流 · 慢离心俯卧撑 + 3kg 飞鸟 + 独立手臂泵感",
+            title: "Day 1 · 胸臂 + 上肢体态矫正",
+            subtitle: "90分钟 · 胸椎激活 + 前锯肌俯卧撑 + 左右臂对称雕刻",
             estMinutes: 90,
             exercises: [
-              { id: "B1_w1a", phase: "热身激活", pose: "warmup_upper", name: "肩胛激活 + 开合跳热身", muscle: "全身升温 / 肩袖预热", sets: 2, reps: "开合跳 40 秒", workSec: 45, restSec: 30, cue: "快速提升体温，润滑肩肘腕关节" },
-              { id: "B1_w1b", phase: "热身激活", pose: "pushup", name: "标准俯卧撑热身", muscle: "胸肩预热", sets: 2, reps: "12 次（不力竭）", workSec: 45, restSec: 30, cue: "建立胸部发力感知" },
-              { id: "B1_c1", phase: "胸部主项", pose: "pushup", name: "慢速标准俯卧撑（3-1-1 节奏控制）", muscle: "整体胸大肌", sets: 6, reps: "12~18 次", workSec: 60, restSec: 75, cue: "下落默数 3 秒，胸部贴近地面停顿 1 秒，爆发力推起" },
-              { id: "B1_c2a", phase: "上胸强化", pose: "step_decline_pushup", name: "垫高脚俯卧撑（脚搭床沿或矮凳）", muscle: "上胸肌束", sets: 3, reps: "12~15 次", workSec: 50, restSec: 65, cue: "利用床沿或稳固矮凳垫高双脚，保持核心绷紧不塌腰" },
-              { id: "B1_c2b", phase: "胸肌外沿", pose: "pushup", name: "宽距俯卧撑", muscle: "胸大肌外沿", sets: 3, reps: "12~15 次", workSec: 50, restSec: 65, cue: "双手略宽于肩，下落充分拉伸胸肌外沿" },
-              { id: "B1_c3a", phase: "力竭前刺激", pose: "pushup", name: "自重俯卧撑（做到力竭前 1 次）", muscle: "胸大肌机械张力", sets: 3, reps: "RIR 1", workSec: 50, restSec: 45, cue: "榨干胸部肌力，为随后的孤立飞鸟做铺垫" },
-              { id: "B1_c3b", phase: "胸肌孤立", pose: "floor_db_fly", name: "仰卧 3kg 哑铃飞鸟夹胸", muscle: "胸大肌内侧与代谢泵感", sets: 4, reps: "20 次", workSec: 55, restSec: 55, cue: "轻重量慢速夹胸，顶峰挤压 1~2 秒制造强烈泵感" },
-              { id: "B1_a1", phase: "手臂三头", pose: "diamond_pushup", name: "钻石俯卧撑（双手拇指食指呈三角）", muscle: "肱三头肌主导", sets: 5, reps: "10~15 次", workSec: 55, restSec: 70, cue: "大臂贴近身体两侧，专注三头肌发力" },
-              { id: "B1_a2a", phase: "手臂二头", pose: "db_curl", name: "一对 3kg 哑铃高频交替弯举", muscle: "肱二头肌", sets: 4, reps: "25 次", workSec: 55, restSec: 45, cue: "轻重量靠高次数与顶峰挤压制造强烈酸胀泵感" },
-              { id: "B1_a2b", phase: "手臂三头", pose: "tricep_ext", name: "一对 3kg 哑铃颈后臂屈伸", muscle: "肱三头肌", sets: 4, reps: "20 次", workSec: 50, restSec: 45, cue: "肘部收紧不外撇，充分伸展三头肌" },
-              { id: "B1_a3a", phase: "二头耐力", pose: "db_curl", name: "3kg 哑铃 21 响礼炮弯举", muscle: "肱二头肌极限充血", sets: 3, reps: "7下半程+7上半程+7全程", workSec: 55, restSec: 50, cue: "保持肌肉全程持续张力" },
-              { id: "B1_a3b", phase: "三头收尾", pose: "diamond_pushup", name: "窄距俯卧撑收尾", muscle: "肱三头肌收尾", sets: 3, reps: "力竭前 2 次", workSec: 50, restSec: 50, cue: "压榨手臂最后残余力量" },
-              { id: "B1_c4", phase: "练后燃脂收尾", pose: "cardio", name: "室内低冲击燃脂有氧（高抬腿 / 原地踏步）", muscle: "热量缺口强化", sets: 1, reps: "10 分钟稳态收尾", workSec: 600, restSec: 45, cue: "保持微汗平稳呼吸" },
-              { id: "B1_s1a", phase: "拉伸收尾", pose: "stretch_chest_wall", name: "胸大肌门框拉伸", muscle: "胸部柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "放松紧绷的胸前肌群" },
-              { id: "B1_s1b", phase: "拉伸收尾", pose: "stretch_arm", name: "手臂二头/三头静态拉伸", muscle: "手臂柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "放松二头与三头肌群" }
+              { id: "B1_w1", phase: "体态激活 · 胸椎", pose: "thoracic_open", name: "侧卧胸椎旋转打开（Open Book）", muscle: "胸椎灵活性 / 改善胸椎变平", sets: 2, reps: "每侧 10 次", workSec: 60, restSec: 25, cue: "固定骨盆仅转动上背，打开胸廓" },
+              { id: "B1_w2", phase: "体态激活 · 头前伸", pose: "chin_tuck", name: "靠墙天使（全程保持收下巴）", muscle: "深层颈屈肌 / 下斜方肌", sets: 3, reps: "12 次", workSec: 55, restSec: 25, cue: "收下巴贴墙滑动，纠正头前伸" },
+              { id: "B1_w3", phase: "功能稳定 · 前锯肌", pose: "scapular_pushup", name: "瑜伽垫前锯肌肩胛推撑", muscle: "前锯肌 / 左右肩胛对称", sets: 3, reps: "15 次", workSec: 45, restSec: 30, cue: "体会左右肩胛骨同步前引贴紧肋骨" },
+              { id: "B1_c1", phase: "胸部主项", pose: "pushup", name: "慢速标准俯卧撑（3-1-1，顶峰推肩胛）", muscle: "整体胸大肌 / 前锯肌", sets: 6, reps: "12~18 次", workSec: 60, restSec: 75, cue: "保持耳肩髋成直线（不低头），推到顶峰略微推圆肩胛，改善胸椎变平" },
+              { id: "B1_c2", phase: "胸肌对称纠偏", pose: "pushup", name: "偏重单侧手俯卧撑（手移向弱侧多承重）", muscle: "纠正左右胸肩发力不均", sets: 4, reps: "8~12 次 / 侧", workSec: 55, restSec: 65, cue: "弱侧手稍靠近躯干主承重，强侧手微向外放辅助，精确补齐弱侧发力感" },
+              { id: "B1_c3", phase: "上胸强化", pose: "step_decline_pushup", name: "垫高脚俯卧撑（脚搭床沿或矮凳）", muscle: "上胸肌束", sets: 4, reps: "12~15 次", workSec: 50, restSec: 65, cue: "核心绷紧不塌腰，不低头看脚" },
+              { id: "B1_c4", phase: "胸肌孤立", pose: "floor_db_fly", name: "仰卧 3kg 哑铃慢速飞鸟夹胸", muscle: "胸大肌泵感 / 沉肩控制", sets: 4, reps: "20 次", workSec: 55, restSec: 50, cue: "双肩始终远离耳朵，感受两侧胸肌同步收缩" },
+              { id: "B1_a1", phase: "手臂三头", pose: "diamond_pushup", name: "钻石俯卧撑", muscle: "肱三头肌", sets: 4, reps: "10~15 次", workSec: 50, restSec: 65, cue: "大臂贴体侧，保持双肘对称轨迹" },
+              { id: "B1_a2", phase: "二头对称雕刻", pose: "db_curl", name: "3kg 哑铃单侧慢离心弯举（弱侧先做）", muscle: "肱二头肌对称度", sets: 4, reps: "20 次 / 侧", workSec: 55, restSec: 45, cue: "背靠墙站立保持头颈中立，弱侧先做并控制下放 3 秒" },
+              { id: "B1_a3", phase: "三头高频泵感", pose: "tricep_ext", name: "3kg 哑铃单臂颈后臂屈伸", muscle: "肱三头肌左右平衡", sets: 4, reps: "20 次 / 侧", workSec: 55, restSec: 45, cue: "弱侧先做，感受两侧三头肌一致充血" },
+              { id: "B1_c5", phase: "练后燃脂", pose: "cardio", name: "室内低冲击燃脂有氧（保持中立头位）", muscle: "热量缺口强化", sets: 1, reps: "15 分钟稳态踏步", workSec: 900, restSec: 40, cue: "微汗平稳呼吸，注意不低头看手机" },
+              { id: "B1_s1a", phase: "体态拉伸", pose: "stretch_chest_wall", name: "胸小肌/胸大肌门框拉伸", muscle: "胸前打开", sets: 1, reps: "每侧 50 秒 × 2 轮", workSec: 200, restSec: 15, cue: "改善圆肩含胸与头前伸" },
+              { id: "B1_s1b", phase: "体态拉伸", pose: "stretch_arm", name: "手臂二头/三头静态拉伸", muscle: "手臂放松", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "放松紧绷手臂肌群" }
             ]
           },
           2: {
-            title: "Day 2 · 背 + 肩",
-            subtitle: "90分钟单动作流 · 等长夹背 + 倒V派克推举 + 3kg 中后束独立雕刻",
+            title: "Day 2 · 背肩 + 胸椎头前伸专项",
+            subtitle: "90分钟 · 胸椎/深层颈屈肌激活 + 3kg 精准纠正左右肩发力差",
             estMinutes: 90,
             exercises: [
-              { id: "B2_w1a", phase: "热身激活", pose: "warmup_upper", name: "胸椎伸展 + 肩袖绕环", muscle: "胸椎 / 肩袖预热", sets: 2, reps: "12 次", workSec: 45, restSec: 30, cue: "活动胸椎与肩关节囊" },
-              { id: "B2_w1b", phase: "热身激活", pose: "warmup_upper", name: "俯身 YTW 肩袖激活", muscle: "上背稳定肌群", sets: 2, reps: "12 次", workSec: 45, restSec: 30, cue: "唤醒肩胛骨周围稳定肌群" },
-              { id: "B2_b1", phase: "背部厚度", pose: "bent_over_row", name: "3kg 哑铃俯身等长划船（顶峰夹背停顿 2 秒）", muscle: "背阔肌 / 菱形肌", sets: 6, reps: "18~20 次（每下顶峰夹紧 2 秒）", workSec: 65, restSec: 60, cue: "轻重量下靠极致的顶峰等长收缩建立背部神经募集" },
-              { id: "B2_b2a", phase: "后链控制", pose: "superman", name: "俯卧超人式划船", muscle: "下背 / 竖脊肌", sets: 3, reps: "15 次", workSec: 50, restSec: 50, cue: "手脚向远端延伸而非盲目仰头，动作缓慢受控" },
-              { id: "B2_b2b", phase: "后链稳定", pose: "superman", name: "瑜伽垫鸟狗式核心控制", muscle: "核心抗旋 / 下背稳定", sets: 3, reps: "15 次 / 侧", workSec: 50, restSec: 50, cue: "四足跪姿对侧手脚伸直，躯干保持绝对平稳" },
-              { id: "B2_b3", phase: "后束雕刻", pose: "rear_delt_fly", name: "一对 3kg 哑铃俯身 W 字提拉", muscle: "三角肌后束 / 中下斜方肌", sets: 5, reps: "20 次", workSec: 55, restSec: 55, cue: "3kg 哑铃正是雕刻后束与改善体态的黄金重量" },
-              { id: "B2_sh1", phase: "肩部推举", pose: "pike_pushup", name: "派克俯卧撑（Pike Push-up，臀部抬高倒 V 型）", muscle: "三角肌前束 / 中束（自重推举）", sets: 6, reps: "8~15 次", workSec: 55, restSec: 75, cue: "头顶朝双手前方触地（形成三角轨迹），推起时顶峰耸肩发力" },
-              { id: "B2_sh2a", phase: "中束灼烧", pose: "lateral_raise", name: "一对 3kg 哑铃高次数侧平举", muscle: "三角肌中束", sets: 5, reps: "22 次", workSec: 55, restSec: 45, cue: "组间严格控制，保持持续张力不彻底放下手臂" },
-              { id: "B2_sh2b", phase: "前束强化", pose: "front_raise", name: "一对 3kg 哑铃高次数前平举", muscle: "三角肌前束", sets: 4, reps: "15 次", workSec: 45, restSec: 45, cue: "控制下放速度，不晃腰借力" },
-              { id: "B2_c1", phase: "练后燃脂收尾", pose: "cardio", name: "室内低冲击燃脂有氧（快走 / 踏步）", muscle: "热量消耗收尾", sets: 1, reps: "18 分钟稳态有氧", workSec: 1080, restSec: 45, cue: "保持微喘不扰民节奏" },
-              { id: "B2_s1a", phase: "拉伸收尾", pose: "stretch_lat", name: "猫式背阔拉伸", muscle: "背阔肌放松", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "双手前伸臀部坐向脚跟，拉长背阔肌" },
-              { id: "B2_s1b", phase: "拉伸收尾", pose: "stretch_shoulder", name: "三角肌交叉拉伸", muscle: "肩颈放松", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "缓解肩颈紧张" }
+              { id: "B2_w1", phase: "体态激活 · 胸椎", pose: "cat_cow", name: "猫牛式胸椎节段呼吸", muscle: "改善胸椎变平", sets: 3, reps: "12 次慢速呼吸", workSec: 55, restSec: 25, cue: "重点活动肩胛骨之间的胸椎段" },
+              { id: "B2_w2a", phase: "体态激活 · 头前伸", pose: "supine_chin_tuck", name: "仰卧收下巴深层颈屈肌激活", muscle: "深层颈屈肌 / 改善头前伸", sets: 2, reps: "10 次（每次保持 3 秒）", workSec: 40, restSec: 20, cue: "平躺瑜伽垫上，后脑勺轻压垫面不抬头，收下巴成双下巴状" },
+              { id: "B2_w2b", phase: "体态激活 · 肩袖", pose: "ytw_raise", name: "俯卧 YTW 肩袖激活", muscle: "中下斜方肌 / 肩袖肌群", sets: 2, reps: "Y-T-W 连续 8 组", workSec: 40, restSec: 20, cue: "俯卧微收下巴看垫面，拇指朝上依次做 Y-T-W 抬臂夹背" },
+              { id: "B2_b1", phase: "背部厚度纠偏", pose: "one_arm_row", name: "3kg 哑铃单臂等长划船（弱侧先做，顶峰停 2 秒）", muscle: "左右背阔肌发力平衡", sets: 6, reps: "18 次 / 侧", workSec: 65, restSec: 50, cue: "先用弱侧手拉起并夹紧肩胛骨 2 秒，寻找与强侧一致的背阔收缩感" },
+              { id: "B2_b2", phase: "后链抗旋", pose: "bird_dog", name: "瑜伽垫鸟狗式核心控制（慢速停顿 2 秒）", muscle: "胸腰椎稳定 / 抗旋转", sets: 4, reps: "12 次 / 侧", workSec: 55, restSec: 50, cue: "四足跪姿对侧手脚伸直，微收下巴看垫面，骨盆完全水平" },
+              { id: "B2_b3", phase: "体态黄金动作", pose: "w_raise", name: "3kg 哑铃俯身 W 字外旋夹背", muscle: "肩袖外旋 / 菱形肌 / 纠正圆肩", sets: 5, reps: "20 次", workSec: 55, restSec: 50, cue: "屈肘约 90°、大臂外展约 45°、大拇指朝后上方外旋抬起，从上方看成 W 字，顶峰夹紧肩胛停 2 秒" },
+              { id: "B2_sh1", phase: "肩部推举", pose: "pike_pushup", name: "派克俯卧撑（Pike Push-up，强化前锯与三角肌）", muscle: "三角肌前中束 / 肩胛上回旋", sets: 5, reps: "8~15 次", workSec: 55, restSec: 75, cue: "推起时顶峰主动耸肩向上推，训练左右肩胛对称上回旋能力" },
+              { id: "B2_sh2", phase: "中束纠偏", pose: "lateral_raise", name: "3kg 哑铃单臂侧平举（弱侧先做）", muscle: "纠正左右肩发力感差异", sets: 5, reps: "20 次 / 侧", workSec: 55, restSec: 45, cue: "单侧做更能察觉哪边在用斜方肌代偿，刻意沉肩用三角肌中束起臂" },
+              { id: "B2_sh3", phase: "后束雕刻", pose: "rear_delt_fly", name: "3kg 哑铃俯身 T 字反向飞鸟", muscle: "三角肌后束", sets: 4, reps: "20 次", workSec: 50, restSec: 45, cue: "双臂向两侧平展，保持颈部后侧拉长" },
+              { id: "B2_c1", phase: "练后燃脂", pose: "cardio", name: "室内低冲击燃脂有氧（保持挺胸收下巴）", muscle: "热量消耗收尾", sets: 1, reps: "22 分钟稳态有氧", workSec: 1320, restSec: 45, cue: "保持微喘不扰民节奏" },
+              { id: "B2_s1a", phase: "体态拉伸", pose: "stretch_lat", name: "门框单侧背阔肌拉伸", muscle: "背阔肌放松", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "拉长紧张的背阔肌" },
+              { id: "B2_s1b", phase: "体态拉伸", pose: "stretch_shoulder", name: "三角肌后束交叉静态拉伸", muscle: "肩颈松解", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "缓解上斜方肌紧张与头前伸不适" }
             ]
           },
           3: {
-            title: "Day 3 · 下肢 + 腹部",
-            subtitle: "90分钟单动作流 · 1.5次自重深蹲 + 单腿臀桥 + 独立核心雕刻",
+            title: "Day 3 · 下肢 + 骨盆髋部功能重建",
+            subtitle: "90分钟 · 90/90 髋解锁 + 单腿纠偏深蹲/臀桥 + 骨盆抗旋核心",
             estMinutes: 90,
             exercises: [
-              { id: "B3_w1a", phase: "热身激活", pose: "warmup_lower", name: "动态弓步转体 + 双腿臀桥", muscle: "髋膝踝与臀部唤醒", sets: 2, reps: "每项 12 次", workSec: 45, restSec: 30, cue: "充分打开髋屈肌，建立臀部发力感" },
-              { id: "B3_w1b", phase: "热身激活", pose: "bw_squat", name: "自重深蹲热身", muscle: "股四头肌预热", sets: 2, reps: "15 次", workSec: 45, restSec: 30, cue: "平稳下蹲润滑膝踝关节" },
-              { id: "B3_l1", phase: "下肢主项", pose: "bw_squat", name: "自重 1.5 次深蹲（蹲到底→起一半→再蹲到底→站起）", muscle: "股四头肌 / 臀大肌", sets: 6, reps: "12~15 次", workSec: 65, restSec: 85, cue: "大幅延长底部高张力时间，4年自重基础也能练出强烈灼烧感" },
-              { id: "B3_l2", phase: "单侧臀部", pose: "single_glute_bridge", name: "单腿臀桥（顶峰夹紧停顿 2 秒）", muscle: "单侧臀大肌 / 腘绳肌", sets: 6, reps: "15 次 / 侧", workSec: 65, restSec: 55, cue: "骨盆保持水平不倾斜，靠臀大肌发力顶起髋部" },
-              { id: "B3_l3", phase: "单侧腿臀", pose: "lunge", name: "慢速反向箭步蹲 + 提膝（静音不扰民版）", muscle: "单侧臀腿 / 核心平衡", sets: 5, reps: "12~15 次 / 侧", workSec: 65, restSec: 80, cue: "向后迈步下蹲 2 秒，前腿蹬起顺势提膝，对楼层隔音完全友好" },
-              { id: "B3_l4", phase: "股四等长耐力", pose: "bw_squat", name: "靠墙静蹲（大腿平行地面）", muscle: "股四头肌耐力 / 膝盖稳定", sets: 4, reps: "60 秒静态保持", workSec: 60, restSec: 55, cue: "完全静音不扰民，榨干大腿前侧剩余糖原" },
-              { id: "B3_c1a", phase: "腹部雕刻", pose: "core_crunch", name: "仰卧举腿卷腹", muscle: "腹直肌上下部", sets: 3, reps: "15~20 次", workSec: 50, restSec: 45, cue: "下背部贴实垫面，呼气卷腹发力" },
-              { id: "B3_c1b", phase: "腹部雕刻", pose: "core_crunch", name: "自行车卷腹", muscle: "腹内外斜肌", sets: 3, reps: "15~20 次 / 侧", workSec: 50, restSec: 45, cue: "转体时用对侧肩部去靠近膝盖，而非用手掰脖子" },
-              { id: "B3_c2a", phase: "核心抗旋", pose: "plank_core", name: "动态高低平板支撑", muscle: "核心综合稳定", sets: 3, reps: "45 秒持续控制", workSec: 45, restSec: 45, cue: "直臂与屈肘交替支撑，骨盆保持稳定不左右晃动" },
-              { id: "B3_c2b", phase: "侧腹雕刻", pose: "plank_core", name: "抱 3kg 哑铃俄罗斯转体", muscle: "腹斜肌", sets: 3, reps: "20 次 / 侧", workSec: 45, restSec: 45, cue: "腹部持续收紧，控制节奏不甩动" },
-              { id: "B3_c3a", phase: "深层核心", pose: "plank_core", name: "平板支撑静态保持", muscle: "腹横肌深层收紧", sets: 3, reps: "50 秒静态", workSec: 50, restSec: 45, cue: "保持均匀腹式呼吸，不塌腰" },
-              { id: "B3_c3b", phase: "深层核心", pose: "plank_core", name: "瑜伽垫死虫式交替", muscle: "核心协调稳定", sets: 3, reps: "12 次 / 侧", workSec: 50, restSec: 45, cue: "对侧手脚缓慢下放，腰部紧贴垫面" },
-              { id: "B3_s1a", phase: "拉伸收尾", pose: "stretch_quad", name: "股四头肌站姿拉伸", muscle: "大腿前侧柔韧", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 15, cue: "放松紧绷的大腿前侧" },
-              { id: "B3_s1b", phase: "拉伸收尾", pose: "stretch_hip_glute", name: "臀肌与髂腰肌静态拉伸", muscle: "下肢柔韧恢复", sets: 1, reps: "每侧 45 秒 × 2 轮", workSec: 180, restSec: 0, cue: "放松臀部与髋屈肌群" }
+              { id: "B3_w1", phase: "体态激活 · 髋关节", pose: "hip_9090", name: "坐姿 90/90 髋关节内外旋切换", muscle: "纠正髋关节左右灵活度不对称", sets: 3, reps: "慢速切换 10 次（紧侧多停 5 秒）", workSec: 60, restSec: 25, cue: "重点改善左右髋关节旋转受限差异" },
+              { id: "B3_w2a", phase: "体态激活 · 臀中肌", pose: "clamshell", name: "侧卧贝壳式髋外展（弱侧加做 5 次）", muscle: "臀中肌 / 骨盆横面稳定", sets: 1, reps: "每侧 15 次（弱侧 20 次）", workSec: 60, restSec: 20, cue: "骨盆垂直地面不向后倒，弱侧多做 5 次对齐发力感" },
+              { id: "B3_w2b", phase: "体态激活 · 臀大肌", pose: "warmup_lower", name: "瑜伽垫双腿臀桥激活", muscle: "臀大肌 / 骨盆中立位", sets: 1, reps: "15 次（顶峰停顿 2 秒）", workSec: 60, restSec: 20, cue: "脚跟对称踩地，感受两侧臀部均衡发力" },
+              { id: "B3_l1", phase: "单侧臀部纠偏", pose: "single_glute_bridge", name: "单腿臀桥（弱侧先做，顶峰停顿 2 秒）", muscle: "纠正骨盆旋转与左右臀发力差", sets: 6, reps: "15 次 / 侧", workSec: 65, restSec: 50, cue: "弱侧腿先做！顶起时检查骨盆左右完全水平，不旋转倾斜" },
+              { id: "B3_l2", phase: "单侧腿臀纠偏", pose: "lunge", name: "慢速反向箭步蹲 + 提膝（弱侧先做，静音版）", muscle: "纠正左右腿发力不平衡", sets: 5, reps: "12~15 次 / 侧", workSec: 65, restSec: 75, cue: "向后迈步下蹲 2 秒，提膝时骨盆保持正对前方不歪斜" },
+              { id: "B3_l3", phase: "下肢主项", pose: "bw_squat", name: "自重 1.5 次深蹲（对称踩地控制）", muscle: "股四头肌 / 臀大肌", sets: 5, reps: "12~15 次", workSec: 60, restSec: 80, cue: "下蹲时观察双膝朝向第二脚趾，感受左右脚掌同等承重" },
+              { id: "B3_l4", phase: "髋内收与灵活", pose: "cossack_squat", name: "自重哥萨克侧蹲（左右交替，改善髋灵活）", muscle: "髋内收肌 / 左右髋对称灵活度", sets: 4, reps: "10 次 / 侧", workSec: 55, restSec: 60, cue: "向侧方下蹲拉伸对侧大腿内侧，在紧绷一侧底部微停呼吸" },
+              { id: "B3_l5", phase: "股四耐力", pose: "wall_sit", name: "靠墙静蹲（同时靠墙收下巴贴胸椎）", muscle: "股四头肌耐力 / 全身靠墙校准", sets: 4, reps: "60 秒静态保持", workSec: 60, restSec: 55, cue: "一举两得：既练大腿耐力，又让后脑勺、胸椎、骶骨同时贴墙校准体态！" },
+              { id: "B3_c1", phase: "骨盆中立核心", pose: "dead_bug", name: "瑜伽垫死虫式（Dead Bug，防骨盆旋转）", muscle: "腹横肌 / 骨盆稳定", sets: 4, reps: "12 次 / 侧", workSec: 55, restSec: 45, cue: "腰部死死压住垫面，对侧手脚缓慢下放" },
+              { id: "B3_c2", phase: "侧链抗旋", pose: "side_plank", name: "侧平板支撑（弱侧多保持 5 秒）", muscle: "腹内外斜肌 / 骨盆防侧倾", sets: 4, reps: "45 秒 / 侧", workSec: 55, restSec: 45, cue: "保持骨盆与肩膀在同一垂直面" },
+              { id: "B3_c3", phase: "腹部雕刻", pose: "core_crunch", name: "仰卧举腿卷腹（微收下巴）", muscle: "腹直肌", sets: 3, reps: "15 次", workSec: 50, restSec: 45, cue: "不借颈部发力甩头" },
+              { id: "B3_c4", phase: "步态巩固有氧", pose: "cardio", name: "练后低冲击步态校准有氧", muscle: "骨盆中立步态 / 燃脂", sets: 1, reps: "7 分钟稳态踏步", workSec: 420, restSec: 45, cue: "保持耳肩髋垂直对齐，左右步幅一致" },
+              { id: "B3_s1a", phase: "髋部纠偏拉伸", pose: "stretch_hip_glute", name: "单膝跪姿髂腰肌拉伸", muscle: "髂腰肌松解 / 骨盆还原", sets: 1, reps: "每侧 55 秒 × 2 轮", workSec: 210, restSec: 15, cue: "重点拉伸较紧一侧髋屈肌" },
+              { id: "B3_s1b", phase: "下肢拉伸", pose: "stretch_quad", name: "站姿股四头肌静态拉伸", muscle: "左右下肢张力平衡", sets: 1, reps: "每侧 50 秒 × 2 轮", workSec: 200, restSec: 0, cue: "彻底放松双腿肌群" }
             ]
           },
           4: {
-            title: "Day 4 · 有氧休息",
-            subtitle: "90分钟稳态燃脂 · 70分钟有氧 + 热身与独立拉伸恢复",
+            title: "Day 4 · 有氧 + 全身功能性体态恢复",
+            subtitle: "90分钟 · 步态有氧 60min + 胸椎/髋关节/头前伸专项功能松解",
             estMinutes: 90,
             exercises: [
-              { id: "B4_w1", phase: "热身激活", pose: "warmup_lower", name: "动态关节激活 + 原地踏步热身", muscle: "心肺预热 / 关节润滑", sets: 1, reps: "5 分钟循序渐进升温", workSec: 300, restSec: 60, cue: "慢慢进入稳态燃脂心率" },
-              { id: "B4_c1", phase: "稳态燃脂有氧", pose: "cardio", name: "户外快走 / 慢跑 或 室内低冲击有氧跟练", muscle: "脂肪消耗 / 心肺恢复", sets: 1, reps: "70 分钟连续计时（60%~70% 最大心率）", workSec: 4200, restSec: 120, cue: "保持呼吸平稳微汗节奏，大幅扩大热量缺口" },
-              { id: "B4_s1a", phase: "全身拉伸", pose: "stretch_fullbody", name: "瑜伽垫全身静态拉伸与腹式呼吸", muscle: "全身柔韧恢复", sets: 1, reps: "8 分钟全身拉伸", workSec: 480, restSec: 15, cue: "深度腹式呼吸激活副交感神经" },
-              { id: "B4_s1b", phase: "肩颈放松", pose: "stretch_shoulder", name: "肩颈与三角肌静态放松", muscle: "肩颈恢复", sets: 1, reps: "4 分钟肩颈拉伸", workSec: 240, restSec: 0, cue: "为下一轮 Day 1 循环蓄力" }
+              { id: "B4_w1", phase: "体态功能串联", pose: "hip_9090", name: "坐姿 90/90 髋关节内外旋热身", muscle: "髋关节与胸椎联动", sets: 1, reps: "6 分钟慢速流畅串联", workSec: 360, restSec: 45, cue: "打开全身关节活动度" },
+              { id: "B4_c1", phase: "燃脂与步态重塑", pose: "cardio", name: "户外快走/慢跑 或 室内低冲击有氧（步态校准）", muscle: "脂肪消耗 / 日常体态固化", sets: 1, reps: "62 分钟连续计时（60%~70% 最大心率）", workSec: 3720, restSec: 90, cue: "保持耳垂对准肩峰、左右步幅对称" },
+              { id: "B4_s1a", phase: "体态矫正 · 颈椎", pose: "chin_tuck", name: "靠墙收下巴贴墙恢复", muscle: "深层颈屈肌 / 改善头前伸", sets: 1, reps: "4 分钟轻柔保持", workSec: 240, restSec: 20, cue: "后脑勺、胸椎与骶骨贴墙，水平收下巴" },
+              { id: "B4_s1b", phase: "体态矫正 · 圆肩", pose: "stretch_chest_wall", name: "胸小肌门框静态拉伸", muscle: "胸大肌 / 胸小肌打开", sets: 1, reps: "每侧约 3 分钟", workSec: 350, restSec: 20, cue: "小臂贴门框前倾，释放肩颈前侧紧绷" },
+              { id: "B4_s1c", phase: "骨盆与全身放松", pose: "stretch_fullbody", name: "瑜伽垫全身静态拉伸与胸椎扩张呼吸", muscle: "骨盆中立 / 副交感恢复", sets: 1, reps: "9 分钟深度腹式呼吸", workSec: 540, restSec: 0, cue: "吸气时将空气送向肩胛间后背（改善胸椎变平）" }
             ]
           }
         }
